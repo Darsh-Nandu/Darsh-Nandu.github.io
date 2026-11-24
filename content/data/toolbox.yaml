@@ -1,0 +1,109 @@
+tools:
+  - name: Python
+    group: language
+    level: 5
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: TypeScript
+    group: language
+    level: 4
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Rust
+    group: language
+    level: 2
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: PyTorch
+    group: framework
+    level: 4
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: LangGraph
+    group: framework
+    level: 5
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: LangChain
+    group: framework
+    level: 4
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: FastAPI
+    group: framework
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: FastMCP
+    group: framework
+    level: 4
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Transformers
+    group: framework
+    level: 4
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: NumPy
+    group: model
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Pandas
+    group: model
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Scikit-learn
+    group: model
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: SciPy
+    group: model
+    level: 2
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Plotly
+    group: model
+    level: 2
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Git
+    group: infrastructure
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Linux
+    group: infrastructure
+    level: 3
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: Docker
+    group: infrastructure
+    level: 2
+    since: "2025"
+    projects: []
+    icon: code-bracket
+  - name: LaTeX
+    group: infrastructure
+    level: 2
+    since: "2025"
+    projects: []
+    icon: code-bracket

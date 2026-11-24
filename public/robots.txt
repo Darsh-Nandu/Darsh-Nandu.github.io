@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://darsh-nandu.github.io/sitemap.xml

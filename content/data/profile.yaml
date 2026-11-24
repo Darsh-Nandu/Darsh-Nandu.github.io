@@ -1,0 +1,16 @@
+name: Darsh Nandu
+tagline: Data Science & AI · IIT Bhilai · LLM safety, agents and evaluation
+bio: >
+  Data Science and AI undergraduate at IIT Bhilai. I research LLM safety across Indian languages,
+  knowledge-graph-grounded conversational agents and machine unlearning, and I build LLM agents,
+  MCP tool servers and evaluation pipelines.
+email: nandurdarsh@gmail.com
+links:
+  github: https://github.com/Darsh-Nandu
+  linkedin: https://www.linkedin.com/in/darsh-nandu-072a39373
+  scholar: null
+  cv: /Darsh_Nandu_Resume.pdf
+  others:
+    - label: OpenReview
+      href: https://openreview.net/profile?id=~Darsh_Rohit_Nandu1
+showCgpa: true

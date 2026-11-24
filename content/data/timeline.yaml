@@ -1,0 +1,58 @@
+items:
+  - version: v0.1
+    start: "2025"
+    end: "2029"
+    title: B.Tech in Data Science and Artificial Intelligence
+    organisation: Indian Institute of Technology Bhilai
+    kind: education
+    summary: Undergraduate degree, 2025 to 2029. Current CGPA 9.62 / 10.
+    links: []
+  - version: v0.2
+    start: "2025-10"
+    end: "2025-12"
+    title: AI Intern, Super Marker AI Development Project
+    organisation: Mega Forte PLC, Singapore (remote)
+    kind: internship
+    summary: Worked in a team on handwriting OCR, image recognition and backend data structures, including debugging and troubleshooting. Finished with an overall A grade.
+    links: []
+  - version: v0.3
+    start: "2025-11"
+    end: present
+    title: Research Intern, Multilingual NLP, LLM Safety and Agentic AI
+    organisation: IIT Bhilai · supervised by Dr. Rajesh Kumar Mundotiya
+    kind: research
+    summary: Studied how LLM safety guardrails transfer across 15 Indian languages (CODS 2026) and agent-to-agent communication with knowledge graphs and activation steering (arXiv). Also contributing to a corpus and entity-recognition framework for Chhattisgarhi, and building a multi-agent, multimodal mental-health diagnosis system.
+    links:
+      - label: arXiv preprint
+        href: https://arxiv.org/abs/2608.20393
+  - version: v0.4
+    start: "2025-12"
+    title: Bronze Award, IIMOC 2025
+    organisation: International Invitational Math Optimization Challenge
+    kind: award
+    summary: Team ranked 62 of 208.
+    links: []
+  - version: v0.5
+    start: "2025-12"
+    end: "2026"
+    title: e-Yantra Robotics Competition (eYRC 2025-26)
+    organisation: IIT Bombay
+    kind: project
+    summary: Worked on the reinforcement learning component of the CropDrop Bot.
+    links: []
+  - version: v0.6
+    start: "2026"
+    end: present
+    title: Research Intern, Machine Unlearning
+    organisation: IIT Bhilai · supervised by Dr. Shivam Gupta
+    kind: research
+    summary: Researching machine unlearning under data heterogeneity (non-IID data) in federated learning.
+    links: []
+  - version: v0.7
+    start: "2026"
+    end: present
+    title: Convener, Fintech Society
+    organisation: IIT Bhilai
+    kind: leadership
+    summary: Leading discussions and collaborative learning activities. Also a core member of the Space Exploration Society, working on applications of AI in astronomy.
+    links: []

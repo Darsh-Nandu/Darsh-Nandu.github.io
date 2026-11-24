@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "meridian",
+    "title": "Meridian",
+    "summary": "A software engineering agent built from scratch: custom agent loop, namespace sandbox, and an eval harness the agent cannot game.",
+    "category": "Agents",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "agents",
+      "evals",
+      "sandboxing",
+      "from scratch"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/meridian",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "shield",
+    "tile": 8,
+    "featured": true,
+    "order": 0,
+    "stack": [
+      "Python",
+      "Pydantic",
+      "Gemini API",
+      "Bubblewrap",
+      "Typer",
+      "pytest"
+    ]
+  },
+  {
+    "slug": "neural-network-debugger",
+    "title": "Neural Network Debugger",
+    "summary": "Wraps any PyTorch or HuggingFace model in an Inspector for probing, attribution, causal patching and sparse-autoencoder analysis.",
+    "category": "Safety & interpretability",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "interpretability",
+      "activation patching",
+      "sparse autoencoders"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/neural-network-debugger",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "graph",
+    "tile": 1,
+    "featured": true,
+    "order": 3,
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Transformers",
+      "Plotly"
+    ]
+  },
+  {
+    "slug": "data-quality-kit",
+    "title": "DataQualityKit",
+    "summary": "Library and CLI that audits datasets on six quality checks, detects train-vs-production drift and writes Plotly reports.",
+    "category": "Data & evaluation",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "data quality",
+      "drift detection",
+      "ci"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/data-quality-kit",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "flask",
+    "tile": 7,
+    "featured": true,
+    "order": 4,
+    "stack": [
+      "Python",
+      "pandas",
+      "polars",
+      "Plotly",
+      "SQLAlchemy"
+    ]
+  },
+  {
+    "slug": "ast-surgeon",
+    "title": "AST Surgeon",
+    "summary": "Indexes code as tree-sitter AST chunks into a vector store and re-embeds only what changed, with a live file watcher.",
+    "category": "Retrieval & memory",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "rag",
+      "tree-sitter",
+      "code intelligence"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/ast-surgeon",
+      "demo": "https://pypi.org/project/ast-surgeon",
+      "paper": null
+    },
+    "icon": "search",
+    "tile": 3,
+    "featured": true,
+    "order": 5,
+    "stack": [
+      "Python",
+      "tree-sitter",
+      "ChromaDB",
+      "Qdrant",
+      "sentence-transformers"
+    ]
+  },
+  {
+    "slug": "ai-system-design",
+    "title": "AI System Design",
+    "summary": "Seven AI system designs with reference implementations and tests: RAG, agents, evals, guardrails and data pipelines.",
+    "category": "Design & systems",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "system design",
+      "rag",
+      "agents",
+      "guardrails"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/AI-System-Design",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "doc",
+    "tile": 6,
+    "featured": true,
+    "order": 6,
+    "stack": [
+      "Python",
+      "Docker"
+    ]
+  },
+  {
+    "slug": "blog-writing-agent",
+    "title": "Blog Writing Agent",
+    "summary": "LangGraph agent that researches a topic with Tavily and drafts a citation-grounded post, with two human review checkpoints.",
+    "category": "Agents",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "agents",
+      "web research",
+      "writing"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/Blog-Writing-Agent",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "chat",
+    "tile": 2,
+    "featured": false,
+    "order": 7,
+    "stack": [
+      "Python",
+      "LangGraph",
+      "Streamlit",
+      "Groq",
+      "Tavily"
+    ],
+    "version": "v4.0"
+  },
+  {
+    "slug": "quantforge",
+    "title": "QuantForge",
+    "summary": "Event-driven backtesting engine and dashboard with 16 built-in strategies, walk-forward testing and Monte Carlo.",
+    "category": "Full-stack apps",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "backtesting",
+      "finance"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/backtesting-engine",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "chart",
+    "tile": 8,
+    "featured": false,
+    "order": 8,
+    "stack": [
+      "Python",
+      "Node.js",
+      "Chart.js"
+    ]
+  }
+]

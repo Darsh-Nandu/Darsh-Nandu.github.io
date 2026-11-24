@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+  <title>Darsh Nandu | Blog</title>
+  <link>https://darsh-nandu.github.io/blog</link>
+  <description>Notes on AI agents, activation steering, and building in public.</description>
+  <lastBuildDate>Tue, 10 Nov 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Refusal does not transfer</title>
+    <link>https://darsh-nandu.github.io/blog/refusal-does-not-transfer</link>
+    <guid isPermaLink="false">https://darsh-nandu.github.io/blog/refusal-does-not-transfer</guid>
+    <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+    <description>New post on Darsh&apos;s journal.</description>
+  </item>  <item>
+    <title>Defactualize, steer, rehydrate</title>
+    <link>https://darsh-nandu.github.io/blog/defactualize-steer-rehydrate</link>
+    <guid isPermaLink="false">https://darsh-nandu.github.io/blog/defactualize-steer-rehydrate</guid>
+    <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
+    <description>New post on Darsh&apos;s journal.</description>
+  </item>
+</channel>
+</rss>

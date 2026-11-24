@@ -1,0 +1,40 @@
+# Photos for the "Off the clock" section on the home page.
+# To add one: put the image in public/photos/, then add an entry here.
+#   src      path under public/
+#   alt      what is in the photo, for screen readers
+#   caption  short handwritten-style label under the photo
+#   place    optional; where it was taken (shown as a small tag)
+#   focus    optional; which part of the photo to keep in the crop, as "x% y%"
+photos:
+  - src: /photos/city-lights.webp
+    alt: Darsh leaning on a railing at night, looking up, with city lights spread out below.
+    caption: City lights from the hilltop
+    focus: "70% 75%"
+  - src: /photos/cave-lights.webp
+    alt: The inside of a limestone cave lit in pink, purple, blue and red.
+    caption: A cave in every colour
+    focus: "50% 45%"
+  - src: /photos/flower-field.webp
+    alt: Darsh walking through a field of yellow flowers under a grey sky.
+    caption: A field of yellow
+    focus: "50% 72%"
+  - src: /photos/beach-sunset.webp
+    alt: The sun setting over the sea, with people walking along the sand in silhouette.
+    caption: Sunset on the sand
+    focus: "50% 35%"
+  - src: /photos/pine-grove.webp
+    alt: Darsh laughing with a hand in his hair, standing by a wooden fence in a pine grove.
+    caption: Somewhere in the pines
+    focus: "50% 62%"
+  - src: /photos/roadside-corn.webp
+    alt: Two hands holding roasted corn cobs under a large tree beside a hill road.
+    caption: Roadside corn
+    focus: "45% 60%"
+  - src: /photos/morning-trees.webp
+    alt: Low sun shining through mist behind tall trees and yellow wildflowers.
+    caption: Low sun, tall trees
+    focus: "50% 50%"
+  - src: /photos/sea-steps.webp
+    alt: A rocky beach with palm trees and wooden steps leading down to the sea.
+    caption: Steps down to the sea
+    focus: "60% 50%"

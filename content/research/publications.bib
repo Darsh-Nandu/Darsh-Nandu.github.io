@@ -1,0 +1,24 @@
+@inproceedings{baruah2026refusal,
+  author = {R. J. Baruah and D. R. Nandu and R. K. Mundotiya and M. Swarnkar},
+  title = {Refusal Does Not Transfer: Why Safety Guardrails Fail in Indian Language LLMs},
+  booktitle = {ACM IKDD CODS 2026 (Main Track, Poster)},
+  year = {2026},
+  status = {Accepted},
+  abstract = {We evaluate the safety refusal behaviour of four open-weight LLMs (Qwen2.5-7B, Qwen2.5-14B, Gemma-2-9B and Aya-Expanse-8B) across 15 Indian languages in both native and romanized scripts, analysing about 90,000 generations. Refusal drops from 89-98% in English to 6-50% in Indian languages even though comprehension stays near 98%, so the models understand the harmful request and answer it anyway. How well safety transfers to a language is strongly linked to tokenizer fertility (r = -0.832). Accepted to the 14th ACM IKDD International Conference on Data Science (CODS 2026), Main Track (Archival), to appear December 2026.},
+  topics = {LLM safety, multilingual NLP, Indian languages, evaluation},
+  highlights = {15 | Indian languages, native and romanized; ~90K | generations analysed; 6-50% | refusal rate, against 89-98% in English; -0.832 | correlation with tokenizer fertility}
+}
+
+@misc{shrivastava2026kggated,
+  author = {Tanmay Kumar Shrivastava and Darsh Rohit Nandu and Rajesh Kumar Mundotiya},
+  title = {Knowledge-Graph-Gated Defactualization for Style-Controllable and Fact-Preserving Generation in Agentic Conversational AI},
+  venue = {arXiv:2608.20393 [cs.CL]},
+  year = {2026},
+  status = {Preprint},
+  url = {https://arxiv.org/abs/2608.20393},
+  pdf = {https://arxiv.org/pdf/2608.20393},
+  code = {https://github.com/Tanmay-IITDSAI/KG-Gated-Defactualization},
+  abstract = {Agentic LLMs deployed in fact-sensitive applications such as customer support must preserve factual correctness while generating responses in a controllable stylistic register. Activation steering gives fine-tuning-free style control by perturbing hidden representations, but it has no explicit mechanism for telling verifiable facts apart from stylistic content, which leads to semantic leakage. We address this with Defactualize-Steer-Rehydrate (DSR), a knowledge-engineering framework that combines a typed, salience-weighted knowledge graph with activation steering. DSR extracts salient entities with a layered regex, NER and lexical-classifier pipeline, replaces them with typed placeholders before steering, and deterministically restores verified values through salience-guided rehydration after generation. Evaluated on six LLaMA-family models (1B to 13B parameters) over 600 agent-to-agent customer-support cases (1,200 generations) with a dedicated KG ablation, DSR significantly increases verified-entity recovery over a steering-only baseline (Cohen's d = 0.225), though absolute recovery remains modest, while preserving effective style control. Layer-wise separability and steering-strength diagnostics show interactions between representation-level steering and factual grounding.},
+  topics = {activation steering, knowledge graphs, agentic AI, controllable generation},
+  highlights = {6 | LLaMA-family models, 1B to 13B; 600 | agent-to-agent support cases; 1,200 | generations evaluated; d = 0.225 | gain in verified-entity recovery}
+}

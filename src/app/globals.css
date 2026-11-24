@@ -1,0 +1,550 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens. Light is the default; dark is set by [data-theme="dark"] on
+   <html> (see the inline script in layout.tsx).
+------------------------------------------------------------------- */
+:root {
+  --paper: #fbfaf4;
+  --panel: #ffffff;
+  --ink: #11102b;
+  --ink-soft: #55546e;
+  --line: rgba(17, 16, 43, 0.14);
+  --grid: rgba(17, 16, 43, 0.05);
+  --tint: #f1eeff;
+  --tint-2: #dff7f6;
+  --tint-3: #fff0c9;
+
+  /* Always-dark band (ModelScope-style) */
+  --night: #11102b;
+  --night-panel: #1c1a3d;
+  --night-ink: #f6f3ea;
+  --night-soft: #aeacc8;
+
+  /* Accents: Mistral sunset + ModelScope cyan/indigo/pink */
+  --orange: #ff8204;
+  --amber: #ffaf01;
+  --red: #fa4d1e;
+  --cyan: #2fcfd1;
+  --indigo: #5b45ff;
+  --pink: #f9a8e8;
+  --accent-text: #c2410c;
+  --indigo-text: #4a35e0;
+
+  /* Ink used on top of bright accent fills, in both themes */
+  --on-accent: #11102b;
+}
+
+[data-theme="dark"] {
+  --paper: #0c0b1a;
+  --panel: #151429;
+  --ink: #f6f3ea;
+  --ink-soft: #aeacc8;
+  --line: rgba(246, 243, 234, 0.16);
+  --grid: rgba(246, 243, 234, 0.045);
+  --tint: #1e1c40;
+  --tint-2: #10302f;
+  --tint-3: #33290d;
+  --night: #1a1838;
+  --night-panel: #262350;
+  --accent-text: #ff9a3d;
+  --indigo-text: #a99bff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-tint-2: var(--tint-2);
+  --color-tint-3: var(--tint-3);
+  --color-night: var(--night);
+  --color-night-panel: var(--night-panel);
+  --color-orange: var(--orange);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-cyan: var(--cyan);
+  --color-indigo: var(--indigo);
+  --color-pink: var(--pink);
+  --color-accent-text: var(--accent-text);
+  --color-indigo-text: var(--indigo-text);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-pixelify), var(--font-geist-sans), sans-serif;
+  --font-pixel: var(--font-silkscreen), var(--font-geist-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  margin: 0;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+/* A dark band re-maps the base tokens so every component inside adapts. */
+.night {
+  --paper: var(--night);
+  --panel: var(--night-panel);
+  --ink: var(--night-ink);
+  --ink-soft: var(--night-soft);
+  --line: rgba(246, 243, 234, 0.18);
+  --grid: rgba(246, 243, 234, 0.045);
+  --accent-text: #ff9a3d;
+  --indigo-text: #a99bff;
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+/* Graph paper */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------- Labels ---------- */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.125rem 0.4rem;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* Trailing square after a heading (ModelScope full stop) */
+.dot::after {
+  content: "";
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: 0.16em;
+  background: var(--dot, var(--orange));
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.15rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  background: var(--tint);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--ink);
+  transition:
+    transform 90ms steps(2),
+    box-shadow 90ms steps(2);
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--ink);
+}
+.btn-primary {
+  background: var(--orange);
+  color: var(--on-accent);
+}
+.btn-dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-dark:hover {
+  box-shadow: 3px 3px 0 var(--orange);
+}
+.btn-cyan {
+  background: var(--cyan);
+  color: var(--on-accent);
+}
+.btn-indigo {
+  background: var(--indigo);
+  color: #fff;
+}
+.btn .arrow {
+  transition: transform 120ms steps(3);
+}
+.btn:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Stepped (pixel-rounded) corners */
+.step-corners {
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* Underlined text link */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--orange);
+}
+.link:hover {
+  color: var(--accent-text);
+}
+
+/* ---------- Scroll reveal (stepped, like sprites snapping in) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 420ms steps(5),
+    transform 420ms steps(5);
+  transition-delay: var(--delay, 0ms);
+}
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.62em;
+  background: var(--orange);
+  vertical-align: 0;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes walk-across {
+  from {
+    transform: translateX(-10vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+@keyframes frame-swap {
+  50% {
+    opacity: 0;
+  }
+}
+.sprite-walk {
+  animation: walk-across 38s linear infinite;
+}
+.sprite-a {
+  animation: frame-swap 0.5s steps(1) infinite;
+}
+.sprite-b {
+  animation: frame-swap 0.5s steps(1) infinite reverse;
+  animation-delay: -0.25s;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.bob {
+  animation: bob 2.4s steps(4) infinite;
+}
+
+/* ---------- Article prose ---------- */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose > * + * {
+  margin-top: 1.2em;
+}
+.prose h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 2.2em;
+}
+.prose h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 1.8em;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.prose ul {
+  list-style: square;
+  padding-left: 1.3em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.prose li::marker {
+  color: var(--orange);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--tint);
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  background: #11102b;
+  color: #f6f3ea;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+}
+.prose blockquote {
+  border-left: 4px solid var(--orange);
+  padding-left: 1rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Projects page backdrop ---------- */
+@keyframes trace-down {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+.trace-pulse {
+  animation: trace-down 9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}
+
+/* ---------- Footer sky: sunset by day, night in dark mode ---------- */
+:root {
+  --sky-0: #ffefc4;
+  --sky-1: #ffe0a0;
+  --sky-2: #ffcc74;
+  --sky-3: #ffb347;
+  --sky-4: #ff9a3d;
+  --sky-5: #ff7a2e;
+  --sky-6: #fa5a2a;
+  --sky-ink: #11102b;
+}
+[data-theme="dark"] {
+  --sky-0: #100f2a;
+  --sky-1: #151338;
+  --sky-2: #1b1848;
+  --sky-3: #221d5a;
+  --sky-4: #2a236d;
+  --sky-5: #342a82;
+  --sky-6: #403396;
+  --sky-ink: #f6f3ea;
+}
+.sky {
+  color: var(--sky-ink);
+  transition: color 1.2s steps(8);
+}
+.sky-band {
+  transition: background-color 1.2s steps(8);
+}
+/* Day: sun up, moon parked below the horizon. Going dark, the sun sinks
+   first and the moon follows; going light, the reverse. */
+.sky-sun {
+  translate: -50% 0;
+  transition: translate 1.1s steps(10) 0.7s;
+}
+.sky-moon {
+  translate: -50% 16rem;
+  transition: translate 1.1s steps(10) 0s;
+}
+.sky-star {
+  opacity: 0;
+  transition: opacity 0.6s steps(3) 0s;
+  animation: blink 2.8s steps(1) infinite;
+  animation-play-state: paused;
+}
+.sky-robot {
+  color: var(--sky-ink);
+  transition: color 1.2s steps(8);
+}
+[data-theme="dark"] .sky-sun {
+  translate: -50% 320%;
+  transition-delay: 0s;
+}
+[data-theme="dark"] .sky-moon {
+  translate: -50% 0;
+  transition-delay: 0.7s;
+}
+[data-theme="dark"] .sky-star {
+  opacity: 0.9;
+  transition-delay: 1.2s;
+  animation-play-state: running;
+}
+
+/* Footer scene extras */
+:root {
+  --sky-cloud: #fff8e6;
+}
+[data-theme="dark"] {
+  --sky-cloud: #2f2a6a;
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-6vw);
+  }
+  to {
+    transform: translateX(6vw);
+  }
+}
+.sky-cloud {
+  color: var(--sky-cloud);
+  opacity: 0.9;
+  animation: cloud-drift 80s steps(60) infinite alternate;
+  transition: color 1.2s steps(8);
+}
+.sky-bird {
+  color: var(--sky-ink);
+  animation: walk-across 26s linear infinite;
+  transition: opacity 0.6s steps(3);
+}
+[data-theme="dark"] .sky-bird {
+  opacity: 0;
+}
+.sky-flora {
+  transition: filter 1.2s steps(8);
+}
+[data-theme="dark"] .sky-flora {
+  filter: brightness(0.5) saturate(0.75);
+}
+
+/* ---------- Fanned cards in page headers ---------- */
+.fan {
+  --k: 1;
+}
+.fan:hover {
+  --k: 1.32;
+}
+.fan-card {
+  transform: translate(-50%, -50%) translateX(calc(var(--x) * var(--k))) rotate(calc(var(--r) * var(--k)));
+  transition: transform 280ms steps(6);
+  filter: drop-shadow(6px 6px 0 color-mix(in srgb, var(--ink) 20%, transparent));
+}
+.fan-card:hover {
+  transform: translate(-50%, -50%) translateX(calc(var(--x) * var(--k))) translateY(-18px) rotate(calc(var(--r) * 0.6));
+  z-index: 9 !important;
+}
+
+/* ---------- Experiments page: bubbles and note cards ---------- */
+@keyframes bubble-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+.lab-bubble {
+  animation: bubble-up 3s steps(12) infinite;
+}

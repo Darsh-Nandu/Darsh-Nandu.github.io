@@ -1,111 +1,36 @@
-# 🧠 Darsh Nandu - Portfolio
+# darsh-nandu.github.io
 
-> Personal portfolio of Darsh Nandu - 2nd year DSAI student at IIT Bhilai, AI/ML engineer, and undergraduate researcher.
+My portfolio site: papers, projects, notes on areas of AI I work in, small experiments, and a blog. Live at [darsh-nandu.github.io](https://darsh-nandu.github.io).
 
-**Live site → [darsh-nandu.github.io](https://darsh-nandu.github.io)**
+It is a static site built with Next.js (App Router, `output: "export"`), TypeScript and Tailwind CSS. The look is pixel art: every icon, sprite and the footer landscape are drawn from text grids in code, with a light and a dark theme.
 
----
-
-## Preview
-
-### Hero
-![Hero section showing the diff-style introduction](./screenshots/hero.png)
-
-### Projects
-![Projects section showing changelog-style project cards](./screenshots/projects.png)
-
-### About & Stack
-![About section with currently card and tech stack](./screenshots/about.png)
-
-### Contact
-![Contact section with animated terminal](./screenshots/contact.png)
-
----
-
-## Features
-
-- **Diff-style hero** - introduction framed as a git diff
-- **Changelog projects** - each project presented as a software release
-- **Animated boot screen** - terminal boot sequence on load
-- **Live clock** - real-time clock in the status bar
-- **Scroll reveal** - elements animate in as you scroll
-- **Terminal contact** - animated typewriter effect in the contact section
-- **Custom cursor** - minimal white arrow with black outline
-- **Dot-grid background** - subtle texture with ambient mouse glow
-- **Sticky tab bar** - scrollspy navigation across all sections
-- **Zero dependencies** - pure HTML, CSS, and vanilla JS. No frameworks, no bundler.
-
----
-
-## Tech Stack
-
-| Layer | Details |
-|---|---|
-| Markup | Semantic HTML5 |
-| Styling | CSS custom properties, no preprocessor |
-| Scripting | Vanilla JS (ES5-compatible) |
-| Fonts | Google Fonts - Bricolage Grotesque, Manrope, JetBrains Mono |
-| Hosting | GitHub Pages |
-| CI/CD | GitHub Actions |
-
----
-
-## Local Development
-
-No build step required - just open the file:
+## Run it locally
 
 ```bash
-git clone https://github.com/Darsh-Nandu/Darsh-Nandu.github.io
-cd Darsh-Nandu.github.io
-open index.html   # macOS
-# or
-xdg-open index.html  # Linux
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm check      # type-check, lint and unit tests
+pnpm build      # static site in out/
 ```
 
-Or serve it locally with Python:
-
-```bash
-python -m http.server 3000
-# then visit http://localhost:3000
-```
-
----
-
-## Deployment
-
-This site auto-deploys to GitHub Pages via the included GitHub Actions workflow whenever you push to `main`.
-
-**First-time setup:**
-1. Go to your repo → **Settings → Pages**
-2. Under **Source**, select **GitHub Actions**
-3. Push to `main` - the workflow handles the rest
-
-The live URL will be: `https://<your-username>.github.io`
-
----
-
-## Project Structure
+## Where things live
 
 ```
-.
-├── index.html              # Entire site - single file
-├── screenshots/            # README preview images
-│   ├── hero.png
-│   ├── projects.png
-│   ├── about.png
-│   └── contact.png
-├── .github/
-│   └── workflows/
-│       └── deploy.yml      # GitHub Actions CI/CD
-└── README.md
+content/             everything on the site that is text or data
+  data/              profile, timeline, toolbox, photo captions (YAML)
+  research/          papers (BibTeX)
+  projects/          project list (JSON) and long write-ups (Markdown)
+  posts/             blog posts (Markdown)
+  ai/                notes on areas of AI (Markdown)
+  experiments/       small experiments (Markdown)
+src/app/             pages
+src/components/      UI, including the pixel art and the footer scene
+src/lib/             content loading and validation (zod schemas)
+scripts/             sitemap, RSS and robots.txt generation
 ```
 
----
+Adding a post, project or note means adding one file under `content/`. The schemas in `src/lib/schemas.ts` reject a file with missing or malformed fields at build time. `docs/content-guide.md` lists the fields for each type.
 
-## License
+## Deploy
 
-MIT - feel free to use this as a template. A credit or star is appreciated but not required.
-
----
-
-*Built with HTML, CSS & curiosity.*
+Every push to `main` runs the checks, builds the site and publishes `out/` to GitHub Pages through `.github/workflows/deploy.yml`.

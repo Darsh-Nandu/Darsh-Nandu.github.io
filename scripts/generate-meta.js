@@ -96,7 +96,7 @@ const now = new Date().toISOString();
 const sitemapEntries = [...staticRoutes, ...projects.map((p) => `/projects/${p.slug}`), ...publications.map((p) => `/papers/${p.key}`), ...posts.map((p) => `/blog/${p.slug}`), ...mdSlugs("ai").map((s) => `/ai/${s}`), ...mdSlugs("experiments").map((s) => `/experiments/${s}`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries.map((u) => `  <url><loc>${escapeXml(BASE + u)}</loc><lastmod>${now}</lastmod></url>`).join("\n")}
+${sitemapEntries.map((u) => `  <url><loc>${escapeXml(BASE + (u.endsWith("/") ? u : u + "/"))}</loc><lastmod>${now}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), sitemap);
@@ -115,8 +115,8 @@ const items = sortedPosts
     (p) =>
       `  <item>
     <title>${escapeXml(p.title)}</title>
-    <link>${escapeXml(BASE + "/blog/" + p.slug)}</link>
-    <guid isPermaLink="false">${escapeXml(BASE + "/blog/" + p.slug)}</guid>
+    <link>${escapeXml(BASE + "/blog/" + p.slug + "/")}</link>
+    <guid isPermaLink="false">${escapeXml(BASE + "/blog/" + p.slug + "/")}</guid>
     <pubDate>${new Date(p.date).toUTCString()}</pubDate>
     <description>${escapeXml("New post on Darsh's journal.")}</description>
   </item>`,
@@ -126,7 +126,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
 <channel>
   <title>Darsh Nandu | Blog</title>
-  <link>${escapeXml(BASE + "/blog")}</link>
+  <link>${escapeXml(BASE + "/blog/")}</link>
   <description>${escapeXml("Notes on AI agents, activation steering, and building in public.")}</description>
   <lastBuildDate>${latestDate}</lastBuildDate>
 ${items}

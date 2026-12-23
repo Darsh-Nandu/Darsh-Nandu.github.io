@@ -23,6 +23,7 @@ import {
   getTimeline,
   getTools,
 } from "@/lib/content";
+import { SHOW, isHidden } from "@/lib/sections";
 import { readingTimeMinutes } from "@/lib/utils";
 
 const FOCUS_ROWS: FocusNode[][] = [
@@ -91,7 +92,7 @@ export default function HomePage() {
     { n: papers.length, label: "papers & preprints", href: "/papers" },
     { n: projects.length, label: "projects shipped", href: "/projects" },
     { n: posts.length, label: "posts written", href: "/blog" },
-  ];
+  ].filter((s) => !isHidden(s.href));
 
   return (
     <>
@@ -130,10 +131,12 @@ export default function HomePage() {
             <p className="mt-4 text-ink-soft max-w-xl">{profile?.bio}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/projects" className="btn btn-primary">
-                See projects <Arrow />
-              </Link>
-              <Link href="/papers" className="btn">
+              {SHOW.projects && (
+                <Link href="/projects" className="btn btn-primary">
+                  See projects <Arrow />
+                </Link>
+              )}
+              <Link href="/papers" className={SHOW.projects ? "btn" : "btn btn-primary"}>
                 Read papers <Arrow />
               </Link>
               {profile?.links.cv && (
@@ -163,7 +166,7 @@ export default function HomePage() {
               then useful
             </span>
           </h2>
-          <dl className="grid grid-cols-3 gap-px bg-[var(--line)]">
+          <dl className={`grid gap-px bg-[var(--line)] ${stats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
             {stats.map((s) => (
               <Link key={s.label} href={s.href} className="group bg-night p-4 hover:bg-night-panel transition-colors duration-100">
                 <dd className="font-display font-bold text-5xl md:text-6xl leading-none text-cyan group-hover:text-orange tabular-nums">
@@ -208,36 +211,40 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- Projects ---------------- */}
-      <div className="mt-28">
-        <StepEdge variant="c" />
-      </div>
-      <section
-        id="projects"
-        className="night"
-        style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,0.025) 3px 4px)" }}
-      >
-        <div className="wrap pt-16 pb-24">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="label text-cyan mb-4">Projects</p>
-              <h2 className="dot text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--cyan)" }}>
-                Things I have built
-              </h2>
+      {SHOW.projects && (
+        <>
+          <div className="mt-28">
+            <StepEdge variant="c" />
+          </div>
+          <section
+            id="projects"
+            className="night"
+            style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,0.025) 3px 4px)" }}
+          >
+            <div className="wrap pt-16 pb-24">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+                <div>
+                  <p className="label text-cyan mb-4">Projects</p>
+                  <h2 className="dot text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--cyan)" }}>
+                    Things I have built
+                  </h2>
+                </div>
+                <Link href="/projects" className="btn btn-cyan">
+                  All {projects.length} projects <Arrow />
+                </Link>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {featured.map((p, i) => (
+                  <Reveal key={p.slug} delay={(i % 3) * 70}>
+                    <ProjectTile project={p} index={i} />
+                  </Reveal>
+                ))}
+              </div>
             </div>
-            <Link href="/projects" className="btn btn-cyan">
-              All {projects.length} projects <Arrow />
-            </Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 3) * 70}>
-                <ProjectTile project={p} index={i} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-      <StepEdge variant="a" hang />
+          </section>
+          <StepEdge variant="a" hang />
+        </>
+      )}
 
       {/* ---------------- Writing ---------------- */}
       <section id="blog" className="wrap pt-32">
@@ -261,28 +268,30 @@ export default function HomePage() {
 
       {/* ---------------- AI notes + experiments ---------------- */}
       <section id="explore" className="wrap pt-28">
-        <SectionHead tab="Explore" title="Notes and experiments" blurb="Two corners of the site that are less formal than papers and projects." dot="var(--indigo)" tabColor="var(--indigo)" />
-        <div className="grid gap-6 md:grid-cols-2">
-          <Reveal>
-            <Link href="/ai" className="group relative block h-full p-7 md:p-9 bg-tint overflow-hidden transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1">
-              <div aria-hidden className="absolute right-0 top-0 w-20 h-8 bg-paper" />
-              <div aria-hidden className="absolute right-0 top-8 w-10 h-6 bg-paper" />
-              <p className="label text-indigo-text">AI notes</p>
-              <h3 className="mt-3 font-display font-bold text-4xl md:text-5xl leading-[0.95]">A field guide to AI</h3>
-              <p className="mt-4 text-ink-soft max-w-md">What each area is, what I have done in it, and what I still do not understand.</p>
-              <p className="mt-6 flex flex-wrap gap-2">
-                {domains.slice(0, 7).map((d) => (
-                  <span key={d.slug} className="flex items-center gap-1.5 px-2 py-1 bg-panel text-sm font-medium">
-                    <Icon name={iconByName(d.icon)} size={14} />
-                    {d.title}
-                  </span>
-                ))}
-              </p>
-              <p className="mt-7 inline-flex items-center gap-2 font-semibold group-hover:text-accent-text">
-                Open the guide <Arrow size={11} />
-              </p>
-            </Link>
-          </Reveal>
+        <SectionHead tab="Explore" title={SHOW.ai ? "Notes and experiments" : "Experiments"} blurb={SHOW.ai ? "Two corners of the site that are less formal than papers and projects." : "A corner of the site that is less formal than the papers."} dot="var(--indigo)" tabColor="var(--indigo)" />
+        <div className={`grid gap-6 ${SHOW.ai ? "md:grid-cols-2" : ""}`}>
+          {SHOW.ai && (
+            <Reveal>
+              <Link href="/ai" className="group relative block h-full p-7 md:p-9 bg-tint overflow-hidden transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1">
+                <div aria-hidden className="absolute right-0 top-0 w-20 h-8 bg-paper" />
+                <div aria-hidden className="absolute right-0 top-8 w-10 h-6 bg-paper" />
+                <p className="label text-indigo-text">AI notes</p>
+                <h3 className="mt-3 font-display font-bold text-4xl md:text-5xl leading-[0.95]">A field guide to AI</h3>
+                <p className="mt-4 text-ink-soft max-w-md">What each area is, what I have done in it, and what I still do not understand.</p>
+                <p className="mt-6 flex flex-wrap gap-2">
+                  {domains.slice(0, 7).map((d) => (
+                    <span key={d.slug} className="flex items-center gap-1.5 px-2 py-1 bg-panel text-sm font-medium">
+                      <Icon name={iconByName(d.icon)} size={14} />
+                      {d.title}
+                    </span>
+                  ))}
+                </p>
+                <p className="mt-7 inline-flex items-center gap-2 font-semibold group-hover:text-accent-text">
+                  Open the guide <Arrow size={11} />
+                </p>
+              </Link>
+            </Reveal>
+          )}
           <Reveal delay={80}>
             <Link href="/experiments" className="group relative block h-full p-7 md:p-9 bg-tint-3 overflow-hidden transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1">
               <div aria-hidden className="absolute right-0 bottom-0 w-24 h-8 bg-paper" />

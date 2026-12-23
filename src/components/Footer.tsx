@@ -1,3 +1,4 @@
+import { isHidden } from "@/lib/sections";
 import Link from "next/link";
 import { PixelArt, ROBOT_A, ROBOT_B } from "@/components/PixelArt";
 import type { Profile } from "@/lib/schemas";
@@ -87,7 +88,7 @@ export function Footer({ profile }: { profile: Profile | null }) {
         { label: "Experiments", href: "/experiments" },
         { label: "Blog", href: "/blog" },
         { label: "About", href: "/#about" },
-      ],
+      ].filter((l) => !isHidden(l.href)),
     },
     {
       title: "Elsewhere",

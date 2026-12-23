@@ -7,7 +7,7 @@ import { Icon, PixelArt, ROBOT_A } from "@/components/PixelArt";
 
 type SearchItem = { title: string; type: string; href: string };
 
-const LINKS = [
+const ALL_LINKS = [
   { label: "Papers", href: "/papers" },
   { label: "Projects", href: "/projects" },
   { label: "AI notes", href: "/ai" },
@@ -16,7 +16,7 @@ const LINKS = [
   { label: "About", href: "/#about" },
 ];
 
-const PAGES: SearchItem[] = [
+const ALL_PAGES: SearchItem[] = [
   { title: "Home", type: "page", href: "/" },
   { title: "Papers", type: "page", href: "/papers" },
   { title: "Projects", type: "page", href: "/projects" },
@@ -28,7 +28,9 @@ const PAGES: SearchItem[] = [
   { title: "Contact", type: "page", href: "/#contact" },
 ];
 
-export function Nav({ searchItems }: { searchItems: SearchItem[] }) {
+export function Nav({ searchItems, hidden }: { searchItems: SearchItem[]; hidden: string[] }) {
+  const LINKS = ALL_LINKS.filter((l) => !hidden.includes(l.href));
+  const PAGES = ALL_PAGES.filter((p) => !hidden.includes(p.href));
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [palette, setPalette] = useState(false);
@@ -209,7 +211,7 @@ function Palette({ items, onClose }: { items: SearchItem[]; onClose: () => void 
               }
               if (e.key === "Enter" && results[sel]) go(results[sel].href);
             }}
-            placeholder="Search papers, projects and posts"
+            placeholder="Search the site"
             className="flex-1 h-12 px-4 bg-transparent outline-none placeholder:text-ink-soft"
           />
           <kbd className="chip mr-3">Esc</kbd>

@@ -89,3 +89,11 @@ pnpm build        # static export + generates sitemap.xml, robots.txt, rss.xml
 
 The build fails with a clear message (naming the file and field) if any content file is invalid,
 and fails if any `TODO(content)` remains in production.
+
+## Hide or show Projects, AI notes and the CV
+
+- **Projects / AI notes:** a section is hidden when its folder starts with an underscore. They are
+  `src/app/_projects` and `src/app/_ai` now. Rename them to `projects` and `ai` to bring them back. Menus,
+  home page, search, footer and sitemap follow by themselves.
+- **CV:** move `hidden/Darsh_Nandu_Resume.pdf` to `public/` and set `links.cv` in
+  `content/data/profile.yaml` to `/Darsh_Nandu_Resume.pdf`.

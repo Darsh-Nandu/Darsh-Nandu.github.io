@@ -9,7 +9,7 @@ links:
   github: https://github.com/Darsh-Nandu
   linkedin: https://www.linkedin.com/in/darsh-nandu-072a39373
   scholar: null
-  cv: /Darsh_Nandu_Resume.pdf
+  cv: null # hidden for now. To show it: move hidden/Darsh_Nandu_Resume.pdf to public/ and set this to /Darsh_Nandu_Resume.pdf
   others:
     - label: OpenReview
       href: https://openreview.net/profile?id=~Darsh_Rohit_Nandu1

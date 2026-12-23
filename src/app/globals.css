@@ -410,6 +410,154 @@ html:not(.js) .reveal {
 .trace-pulse {
   animation: trace-down 9s linear infinite;
 }
+/* Chart colours: indigo is English, orange is Indian languages.
+   Checked for contrast and colour-blind separation on --panel in each theme. */
+:root {
+  --fig-eng: #5b45ff;
+  --fig-ind: #e06c00;
+}
+[data-theme="dark"] {
+  --fig-eng: #8b7bff;
+  --fig-ind: #e87a10;
+}
+
+/* Photos in posts: a light mount, a hairline edge and a soft layered shadow.
+   Shadows barely show on the dark theme, so there the mount does the work. */
+.photo-frame {
+  padding: 0.75rem;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(17, 16, 43, 0.08),
+    0 1px 2px rgba(17, 16, 43, 0.05),
+    0 4px 8px rgba(17, 16, 43, 0.05),
+    0 12px 24px rgba(17, 16, 43, 0.06),
+    0 24px 48px rgba(17, 16, 43, 0.06);
+}
+[data-theme="dark"] .photo-frame {
+  background: #24223f;
+  box-shadow:
+    0 0 0 1px rgba(246, 243, 234, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 639px) {
+  .photo-frame {
+    padding: 0.5rem;
+  }
+}
+
+/* Blog posts: a narrow reading column, with photos allowed to run wider */
+.prose.article {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.prose.article > * {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.prose.article > * + * {
+  margin-top: 1.55em;
+}
+.prose.article > .post-figure {
+  margin-block: 2.75rem;
+}
+.post-figure figcaption {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.post-figure figcaption b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.plot {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.plot text {
+  font-size: 14px;
+  fill: var(--ink);
+}
+.plot .small {
+  font-size: 13px;
+}
+.plot .soft {
+  fill: var(--ink-soft);
+}
+.plot .strong {
+  font-weight: 600;
+}
+.plot .grid {
+  stroke: var(--line);
+}
+.plot .axis {
+  stroke: var(--ink-soft);
+}
+.data-table,
+.text-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 1px solid var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.data-table thead,
+.text-table thead,
+.data-table .rule {
+  border-bottom: 1px solid var(--line);
+}
+.data-table th,
+.data-table td {
+  padding: 0.2rem 0 0.2rem 0.5rem;
+  text-align: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.data-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.data-table thead th {
+  padding-block: 0.5rem;
+  vertical-align: bottom;
+  font-weight: 600;
+}
+.text-table th,
+.text-table td {
+  width: 50%;
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.text-table th {
+  font-weight: 600;
+}
+.text-table tr + tr {
+  border-top: 1px solid var(--line);
+}
+.text-table .gloss {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+}
+.prose.article > .photo-row {
+  max-width: 60rem;
+  margin-block: 3.5rem;
+}
+.prose.article h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 2em;
+}
+.prose.article h2 + * {
+  margin-top: 0.9em;
+}
+.prose.article li + li {
+  margin-top: 0.7em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse {
     display: none;

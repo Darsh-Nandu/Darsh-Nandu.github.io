@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fmtDate } from "@/components/Cards";
 import { PixelCover } from "@/components/Bits";
+import { CopyLink } from "@/components/CopyLink";
 import { Markdown } from "@/components/Markdown";
 import { getPost, getPublishedPosts } from "@/lib/content";
 import { readingTimeMinutes } from "@/lib/utils";
@@ -32,46 +33,73 @@ export default async function PostPage({ params }: Props) {
   return (
     <article>
       <PixelCover seed={post.slug} cols={64} rows={6} className="block w-full h-28 md:h-40" />
-      <div className="wrap max-w-3xl pt-12">
-        <p className="label text-ink-soft flex flex-wrap items-center gap-2">
-          <Link href="/blog" className="hover:text-accent-text">
-            Blog
-          </Link>
-          <span>/</span>
-          <time dateTime={post.date}>{fmtDate(post.date)}</time>
-          <span className="w-1 h-1 bg-orange" />
-          {readingTimeMinutes(post.body)} min read
-        </p>
-        <h1 className="mt-5 text-4xl md:text-5xl font-bold tracking-tight leading-[1.05]">{post.title}</h1>
-        <p className="mt-4 text-xl text-ink-soft leading-relaxed">{post.summary}</p>
-        <p className="mt-5 flex flex-wrap gap-1.5">
-          {post.tags.map((t) => (
-            <span key={t} className="chip">
-              {t}
-            </span>
-          ))}
-        </p>
-        <hr className="my-10 border-0 border-t border-dashed border-line" />
-        <div className="prose">
+      {/* On wide screens the details sit beside the text and take no height, so they never push the article down */}
+      <header className="wrap">
+        <div className="relative pt-8">
+          <p className="text-sm text-ink-soft">
+            <Link href="/blog" className="hover:text-accent-text">
+              Blog
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-ink">{post.title}</span>
+          </p>
+          <div className="mx-auto mt-10 w-full max-w-[44rem] md:mt-14">
+            <h1 className="text-4xl md:text-[3.25rem] font-semibold tracking-tight leading-[1.1] text-balance">{post.title}</h1>
+            <p className="mt-6 text-xl text-ink-soft leading-relaxed">{post.summary}</p>
+          </div>
+          <dl className="mx-auto mt-8 grid w-full max-w-[44rem] grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4 xl:absolute xl:right-0 xl:top-8 xl:m-0 xl:w-auto xl:grid-cols-1">
+            <Detail label="Date">
+              <time dateTime={post.date}>{fmtDate(post.date)}</time>
+            </Detail>
+            {post.updated && (
+              <Detail label="Updated">
+                <time dateTime={post.updated}>{fmtDate(post.updated)}</time>
+              </Detail>
+            )}
+            <Detail label="Reading time">{readingTimeMinutes(post.body)} min</Detail>
+            <Detail label="Topics">
+              {post.tags.map((t) => (
+                <span key={t} className="block">
+                  {t}
+                </span>
+              ))}
+            </Detail>
+            <Detail label="Share">
+              <CopyLink />
+            </Detail>
+          </dl>
+        </div>
+      </header>
+      <div className="wrap pt-10">
+        <div className="prose article">
           <Markdown source={post.body} skipTitle={post.title} />
         </div>
-        <nav className="mt-14 pt-6 border-t border-line grid gap-4 sm:grid-cols-2" aria-label="More posts">
+        <nav className="mx-auto mt-20 grid max-w-[44rem] gap-6 border-t border-line pt-8 sm:grid-cols-2" aria-label="More posts">
           {older ? (
             <Link href={`/blog/${older.slug}`} className="group block">
-              <span className="label text-ink-soft">← Older</span>
-              <span className="block font-semibold group-hover:text-accent-text">{older.title}</span>
+              <span className="text-sm text-ink-soft">Older</span>
+              <span className="mt-1 block font-medium group-hover:text-accent-text">{older.title}</span>
             </Link>
           ) : (
             <span />
           )}
           {newer && (
             <Link href={`/blog/${newer.slug}`} className="group block sm:text-right">
-              <span className="label text-ink-soft">Newer →</span>
-              <span className="block font-semibold group-hover:text-accent-text">{newer.title}</span>
+              <span className="text-sm text-ink-soft">Newer</span>
+              <span className="mt-1 block font-medium group-hover:text-accent-text">{newer.title}</span>
             </Link>
           )}
         </nav>
       </div>
     </article>
+  );
+}
+
+function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <dt className="text-sm text-ink-soft">{label}</dt>
+      <dd className="mt-1 font-medium">{children}</dd>
+    </div>
   );
 }

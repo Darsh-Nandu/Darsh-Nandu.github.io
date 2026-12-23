@@ -1,7 +1,12 @@
 import { Fragment } from "react";
+import { PhotoRow, type Photo } from "./PhotoRow";
+import { FIGURES } from "./RefusalFigures";
+
+const IMAGE = /^!\[([^\]]+)\]\((\/[^)\s]+)\)\s*$/;
 
 /* A small Markdown renderer for posts: headings, paragraphs, lists, quotes,
-   fenced code, and inline code / bold / italic / links. No dependencies. */
+   fenced code, images and {{figure name}} on their own line, and inline code / bold / italic /
+   links. No dependencies. */
 function inline(text: string): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   const re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*]+\*)|(\[[^\]]+\]\([^)]+\))/g;
@@ -38,6 +43,21 @@ export function Markdown({ source, skipTitle }: { source: string; skipTitle?: st
     const line = lines[i];
     if (!line.trim()) {
       i++;
+      continue;
+    }
+    const fig = /^\{\{figure ([a-z-]+)\}\}\s*$/.exec(line);
+    if (fig) {
+      const Figure = FIGURES[fig[1]];
+      if (!Figure) throw new Error(`Unknown figure "${fig[1]}" in a Markdown file`);
+      i++;
+      blocks.push(<Figure key={k++} />);
+      continue;
+    }
+    if (IMAGE.test(line)) {
+      // images on consecutive lines share a row
+      const photos: Photo[] = [];
+      for (let img; i < lines.length && (img = IMAGE.exec(lines[i])); i++) photos.push({ alt: img[1], src: img[2] });
+      blocks.push(<PhotoRow key={k++} photos={photos} />);
       continue;
     }
     if (line.startsWith("```")) {

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { buildSearchIndex, getProfile } from "@/lib/content";
+import { isHidden } from "@/lib/sections";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav searchItems={searchItems} />
+        <Nav searchItems={searchItems} hidden={["/projects", "/ai"].filter(isHidden)} />
         <main id="content" className="flex-1">
           {children}
         </main>

@@ -82,6 +82,8 @@ if (fs.existsSync(postsDir)) {
   }
 }
 
+// Sections whose page folder is renamed to _name are hidden (see src/lib/sections.ts)
+const shown = (route) => fs.existsSync(path.join(ROOT, "src/app", route.split("/")[1] ?? ""));
 const staticRoutes = ["", "/papers", "/projects", "/ai", "/experiments", "/blog"];
 const mdSlugs = (dir) => {
   const full = path.join(CONTENT, dir);
@@ -93,7 +95,7 @@ const mdSlugs = (dir) => {
 const now = new Date().toISOString();
 
 // Sitemap
-const sitemapEntries = [...staticRoutes, ...projects.map((p) => `/projects/${p.slug}`), ...publications.map((p) => `/papers/${p.key}`), ...posts.map((p) => `/blog/${p.slug}`), ...mdSlugs("ai").map((s) => `/ai/${s}`), ...mdSlugs("experiments").map((s) => `/experiments/${s}`)];
+const sitemapEntries = [...staticRoutes, ...projects.map((p) => `/projects/${p.slug}`), ...publications.map((p) => `/papers/${p.key}`), ...posts.map((p) => `/blog/${p.slug}`), ...mdSlugs("ai").map((s) => `/ai/${s}`), ...mdSlugs("experiments").map((s) => `/experiments/${s}`)].filter(shown);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries.map((u) => `  <url><loc>${escapeXml(BASE + (u.endsWith("/") ? u : u + "/"))}</loc><lastmod>${now}</lastmod></url>`).join("\n")}

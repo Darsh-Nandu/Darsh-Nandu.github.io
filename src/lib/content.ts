@@ -1,3 +1,4 @@
+import { isHidden } from "./sections";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -411,7 +412,7 @@ export function buildSearchIndex() {
     type: "experiment" as const,
     href: `/experiments/${e.slug}`,
   }));
-  return [...projects, ...posts, ...pubs, ...domains, ...experiments];
+  return [...projects, ...posts, ...pubs, ...domains, ...experiments].filter((item) => !isHidden(item.href));
 }
 
 export type SearchResult = {

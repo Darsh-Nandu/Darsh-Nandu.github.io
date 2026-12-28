@@ -939,7 +939,8 @@ html:not(.js) .reveal {
 }
 
 /* ---------- Hero ---------- */
-/* The hero fills the screen under the menu bar. Blocks and pixel art grow in
+/* The hero fills the screen under the menu bar, and its blocks stand at the
+   screen edges, not at the page column. Blocks and pixel art grow in
    whole steps, so their pixels stay square; the words grow with the height. */
 .hero {
   --tall: calc(100svh - 58px); /* menu bar and the two lines */
@@ -1063,6 +1064,12 @@ html:not(.js) .reveal {
 }
 .drive {
   animation: drive 16s linear infinite;
+}
+/* A longer road, at about the same speed */
+@media (min-width: 1360px) {
+  .drive {
+    animation-duration: 22s;
+  }
 }
 @keyframes sway {
   from {

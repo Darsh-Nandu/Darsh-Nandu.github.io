@@ -92,9 +92,9 @@ export default function HomePage() {
     <>
       {/* ---------------- Hero ---------------- */}
       <section className="hero border-b border-line">
-        <div className="hero-stage frame overflow-hidden">
+        <div className="hero-stage relative overflow-hidden">
           <div aria-hidden className="hidden lg:block absolute left-0 top-0 size-[var(--arc)] rounded-br-full border-b border-r border-line" />
-          <span aria-hidden className="knot hidden lg:block left-0 top-[var(--arc)] -ml-0.5 -mt-0.5" />
+          <span aria-hidden className="knot hidden lg:block left-0 top-[var(--arc)] -mt-0.5" />
           <span aria-hidden className="knot hidden lg:block left-[var(--arc)] top-0 -ml-0.5" />
 
           {/* A kite whose string is tied behind the right-hand blocks */}
@@ -105,10 +105,10 @@ export default function HomePage() {
             </svg>
           </div>
 
-          <div aria-hidden className="hidden md:block absolute bottom-0 left-[31%]">
+          <div aria-hidden className="hidden md:block absolute bottom-0 left-[calc(50%-0.19*min(80rem,100%))]">
             <Sprite name="palm" px="var(--palm)" />
           </div>
-          <div aria-hidden className="hidden xl:block absolute bottom-0 left-[37%]">
+          <div aria-hidden className="hidden xl:block absolute bottom-0 left-[calc(50%-0.13*min(80rem,100%))]">
             <Sprite name="palm" px="calc(var(--palm) - 1px)" />
           </div>
           <div aria-hidden className="drive absolute bottom-0">

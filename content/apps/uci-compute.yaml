@@ -1,0 +1,58 @@
+order: 1
+name: UCI
+tagline: Unified Compute Interface
+summary: >-
+  One command for all the free GPUs you already have. Give it a script: it picks
+  the service with the most free time to spare, uploads your files, streams the
+  log, brings the results back and cleans up. If one service says no, it tries the next.
+about: [Open source, Python, "Linux, macOS and WSL"]
+tone: amber
+code: https://github.com/Darsh-Nandu/uci-compute
+install: uv tool install git+https://github.com/Darsh-Nandu/uci-compute
+terminal:
+  label: Terminal
+  note: Replay of a real run on a free Kaggle GPU
+  command: uci run --gpu any --time 10m examples/train_digits.py
+  lines:
+    - Job 3d9c9d64 → kaggle (2x T4; at most 0.2 h of 30.0 h left)
+    - "~queued"
+    - "~starting: Starting on Kaggle"
+    - "~starting: Waiting for a machine on Kaggle"
+    - "~running"
+    - "[uci] machine ready; accelerator: Tesla T4, 15360 MiB, Tesla T4, 15360 MiB"
+    - "[uci] running: python train_digits.py"
+    - training on Tesla T4
+    - epoch  1  loss 1.3738  accuracy 84.7%
+    - epoch  2  loss 0.5382  accuracy 93.6%
+    - epoch  3  loss 0.2119  accuracy 94.4%
+    - epoch  4  loss 0.2630  accuracy 93.9%
+    - epoch  5  loss 0.3601  accuracy 94.7%
+    - epoch  6  loss 0.1262  accuracy 95.8%
+    - epoch  7  loss 0.0803  accuracy 96.4%
+    - epoch  8  loss 0.2110  accuracy 96.1%
+    - epoch  9  loss 0.2047  accuracy 96.7%
+    - epoch 10  loss 0.1919  accuracy 96.9%
+    - done in 0.9s
+    - "[uci] finished with exit code 0 in 21s"
+shots:
+  - label: Dashboard
+    note: What is left on each service, a form to start a job, and recent jobs
+    light: dashboard-light.webp
+    dark: dashboard-dark.webp
+    width: 1440
+    height: 968
+  - label: A finished job
+    note: The full log and the files the job sent back
+    light: job-light.webp
+    dark: job-dark.webp
+    width: 1440
+    height: 968
+facts:
+  - value: 1 command
+    label: for Kaggle, Colab, Modal and your own servers
+  - value: 30 hours
+    label: of free Kaggle GPU time a week, with what is left read live
+  - value: $30
+    label: of free Modal credit a month, and it refuses jobs that could go over
+  - value: 4 ways in
+    label: command line, dashboard, HTTP API, and a server for AI assistants

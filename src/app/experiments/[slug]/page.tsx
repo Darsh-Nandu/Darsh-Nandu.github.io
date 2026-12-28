@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
 import { PageHeader } from "@/components/Cards";
 import { Markdown } from "@/components/Markdown";
 import { StatusTag, fmtMonth } from "@/components/ExperimentCard";
 import { Arrow } from "@/components/PixelArt";
+import { PeerPressurePage } from "@/components/peer/PeerPressurePage";
 import { getExperiment, getExperiments } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/** Experiments with a page built just for them. The rest show their Markdown below. */
+const OWN_PAGE: Record<string, ComponentType<{ repo?: string }>> = { "peer-pressure-test": PeerPressurePage };
 
 export const dynamicParams = false;
 
@@ -23,6 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ExperimentPage({ params }: Props) {
   const exp = getExperiment((await params).slug);
   if (!exp) notFound();
+  const Own = OWN_PAGE[exp.slug];
+  if (Own) return <Own repo={exp.repo} />;
   const external = exp.demo && /^https?:/.test(exp.demo);
   return (
     <>
@@ -57,7 +64,7 @@ export default async function ExperimentPage({ params }: Props) {
           </p>
         )}
       </PageHeader>
-      <div className="wrap max-w-3xl pt-12">
+      <div className="wrap max-w-3xl pb-24 pt-12">
         <div className="prose">
           <Markdown source={exp.body || "A write-up is on the way."} />
         </div>

@@ -127,17 +127,8 @@ function hash(str: string) {
   }
   return h >>> 0;
 }
-const COVER_PALETTES = [
-  ["#5b45ff", "#8f7fff", "#c9c1ff", "#2fcfd1"],
-  ["#ff8204", "#ffaf01", "#ffd98a", "#fa4d1e"],
-  ["#2fcfd1", "#8fe6e7", "#d3f6f6", "#5b45ff"],
-  ["#f9a8e8", "#fcd0f3", "#ff8204", "#5b45ff"],
-  ["#11102b", "#2c2a5c", "#5b45ff", "#ffaf01"],
-];
-
 export function PixelCover({ seed, cols = 24, rows = 9, className }: { seed: string; cols?: number; rows?: number; className?: string }) {
   const base = hash(seed);
-  const pal = COVER_PALETTES[base % COVER_PALETTES.length];
   const dir = (base >> 4) % 2;
   const cells: React.ReactNode[] = [];
   for (let y = 0; y < rows; y++) {
@@ -147,12 +138,24 @@ export function PixelCover({ seed, cols = 24, rows = 9, className }: { seed: str
       const v = g * 0.75 + n * 0.45;
       const idx = v < 0.38 ? 0 : v < 0.6 ? 1 : v < 0.8 ? 2 : 3;
       if (idx === 0) continue;
-      cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill={pal[idx]} />);
+      cells.push(<rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} style={{ fill: `var(--b${idx})` }} />);
     }
   }
   return (
-    <svg viewBox={`0 0 ${cols} ${rows}`} preserveAspectRatio="none" shapeRendering="crispEdges" className={className} aria-hidden style={{ background: pal[0] }}>
+    <svg viewBox={`0 0 ${cols} ${rows}`} preserveAspectRatio="none" shapeRendering="crispEdges" className={className} aria-hidden data-band={base % 5} style={{ background: "var(--b0)" }}>
       {cells}
     </svg>
+  );
+}
+
+/** The band across the top of a post. Narrow screens get fewer columns, so its
+ *  squares stay square instead of being squeezed into thin bars. */
+export function CoverBand({ seed, rows, className }: { seed: string; rows: number; className: string }) {
+  return (
+    <div className={className}>
+      <PixelCover seed={seed} cols={20} rows={rows} className="size-full sm:hidden" />
+      <PixelCover seed={seed} cols={40} rows={rows} className="hidden size-full sm:block lg:hidden" />
+      <PixelCover seed={seed} cols={64} rows={rows} className="hidden size-full lg:block" />
+    </div>
   );
 }

@@ -25,7 +25,7 @@ export default function ProjectsPage() {
       />
       <div className="relative">
         <GutterTraces />
-        <div className="wrap pt-12 grid gap-10 lg:grid-cols-[13rem_1fr] relative">
+        <div className="wrap pt-12 pb-24 grid gap-10 lg:grid-cols-[13rem_1fr] relative">
           <aside className="hidden lg:block">
             <nav className="sticky top-24" aria-label="Project areas">
               <p className="label text-ink-soft mb-3">Areas</p>

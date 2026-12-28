@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://darsh-nandu.github.io/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/papers/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/blog/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/blog/defactualize-steer-rehydrate/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/blog/my-first-conference-cods-2026/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/blog/refusal-does-not-transfer/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/ai-failover/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/helix-agent/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/iterative-memory-consolidation/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/llm-guided-fuzzer/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/lm-from-scratch/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/lora-from-scratch/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/scientific-ledger/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
-  <url><loc>https://darsh-nandu.github.io/experiments/steer-a-tiny-network/</loc><lastmod>2026-12-23T11:01:32.676Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/papers/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/apps/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/experiments/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/blog/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/papers/baruah2026refusal/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/papers/shrivastava2026kggated/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/blog/my-first-conference-cods-2026/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
+  <url><loc>https://darsh-nandu.github.io/experiments/peer-pressure-test/</loc><lastmod>2026-12-28T16:56:00.657Z</lastmod></url>
 </urlset>

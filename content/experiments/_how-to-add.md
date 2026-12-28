@@ -16,3 +16,5 @@ Copy any file in this folder, rename it (the file name becomes the URL), and edi
 - `demo`     optional link to something people can try (a URL, or a path on this site such as /)
 
 Everything below the block is the write-up, in Markdown. For a bare idea, a few lines is enough.
+
+The card gets a flask picture until you give it its own in `src/lib/experiment-art.ts` (one line: picture and colours).

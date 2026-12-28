@@ -1,67 +1,64 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/Cards";
-import { Tab } from "@/components/Bits";
-import { LabHeader } from "@/components/SectionBackdrops";
+import Link from "next/link";
 import { ExperimentCard } from "@/components/ExperimentCard";
-import { HeroNet } from "@/components/HeroNet";
+import { KindFilter } from "@/components/KindFilter";
+import { LabScene } from "@/components/LabScene";
+import { SkyScene } from "@/components/SkyScene";
+import { Chevron } from "@/components/Sprite";
+import { RoomCard } from "@/components/peer/RoomCard";
 import { getExperiments } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Experiments", description: "Small experiments, toys and half-formed ideas with AI." };
+export const metadata: Metadata = { title: "Experiments", description: "Questions about AI that I test for myself, with the results to look through." };
+
+const KINDS = [
+  { kind: "toy", label: "Toys" },
+  { kind: "experiment", label: "Experiments" },
+  { kind: "idea", label: "Ideas" },
+];
 
 export default function ExperimentsPage() {
   const all = getExperiments();
-  const count = (k: string) => all.filter((e) => e.kind === k).length;
-  const groups = [
-    { kind: "toy", title: "Toys you can play with", color: "var(--cyan)" },
-    { kind: "experiment", title: "Experiments", color: "var(--orange)" },
-    { kind: "idea", title: "Ideas, not yet proven", color: "var(--indigo)" },
-  ].filter((g) => count(g.kind) > 0);
+  const kinds = KINDS.map((k) => ({ ...k, count: all.filter((e) => e.kind === k.kind).length })).filter((k) => k.count > 0);
+
+  const cards = (
+    // auto-fit: when a filter leaves fewer cards, they share the whole row
+    <ul className="frame grid sm:grid-cols-2 xl:[grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))]">
+      {all.map((e) => (e.slug === "peer-pressure-test" ? <RoomCard key={e.slug} exp={e} /> : <ExperimentCard key={e.slug} exp={e} />))}
+    </ul>
+  );
 
   return (
     <>
-      <PageHeader
-        tab="Experiments"
-        title="The lab bench"
-        blurb="Small experiments, toys and half-formed ideas. Some work, some are still bubbling, and a few are just a question I wanted to write down."
-        dot="var(--orange)"
-        backdrop={<LabHeader />}
-      >
-        <p className="mt-6 flex flex-wrap gap-1.5">
-          <span className="chip">{count("toy")} toys</span>
-          <span className="chip">{count("experiment")} experiments</span>
-          <span className="chip">{count("idea")} ideas</span>
-        </p>
-      </PageHeader>
-
-      <section id="playground" className="wrap pt-12 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-        <div>
-          <Tab color="var(--cyan)">Playground</Tab>
-          <h2 className="dot mt-6 text-3xl md:text-4xl font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--cyan)" }}>
-            Steer a tiny network
-          </h2>
-          <p className="mt-4 text-ink-soft max-w-md">
-            Hover a hidden unit to push its activation, and watch which outputs move. Drag the slider to push harder. This is activation steering with all the
-            maths left visible.
-          </p>
+      {/* ---------------- Header ---------------- */}
+      <header className="sky-hero side-hero relative border-b border-line" data-sky="mint">
+        <SkyScene loose={false}>
+          <LabScene />
+        </SkyScene>
+        <div className="frame frame-pad relative !border-transparent pt-12 md:pt-20">
+          <div className="lg:max-w-[23rem] xl:max-w-[33rem]">
+            <h1 className="lg:whitespace-nowrap text-[clamp(2.4rem,5.4vw,4.6rem)] font-medium leading-[1.04] tracking-[-0.035em]">The lab bench</h1>
+            <p className="mt-5 text-pretty text-lg leading-relaxed md:text-xl">
+              Questions about AI that I test for myself. On the bench now: do language models give in to peer pressure?
+            </p>
+            <p className="mt-8 flex flex-wrap gap-3">
+              <Link href="/experiments/peer-pressure-test" className="home-btn !bg-ink !text-paper hover:!bg-orange hover:!text-on-accent">
+                Open the experiment <Chevron />
+              </Link>
+            </p>
+          </div>
         </div>
-        <HeroNet />
-      </section>
+      </header>
 
-      <div className="wrap pt-16 space-y-14">
-        {groups.map((g) => {
-          const items = all.filter((e) => e.kind === g.kind);
-          return (
-            <section key={g.kind}>
-              <Tab color={g.color}>{g.title}</Tab>
-              <div className="mt-8 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-                {items.map((e, i) => (
-                  <ExperimentCard key={e.slug} exp={e} index={i + (g.kind === "experiment" ? 2 : 0)} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </div>
+      {/* ---------------- Everything ---------------- */}
+      {all.length > 1 ? (
+        <KindFilter title="On the bench" total={all.length} kinds={kinds}>
+          {cards}
+        </KindFilter>
+      ) : (
+        <section id="bench" className="scroll-mt-14 border-b border-line">
+          {cards}
+        </section>
+      )}
     </>
   );
 }

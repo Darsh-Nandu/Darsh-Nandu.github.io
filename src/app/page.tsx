@@ -1,399 +1,322 @@
 import Link from "next/link";
 import { HeroNet } from "@/components/HeroNet";
-import { FocusGraph, type FocusNode } from "@/components/FocusGraph";
-import { PaperList } from "@/components/PaperList";
+import { Knots, TitleRow } from "@/components/home/TitleRow";
 import { ProjectTile } from "@/components/ProjectTile";
-import { BlobField } from "@/components/BlobField";
-import { PhotoFan } from "@/components/PhotoFan";
-import { Reveal, CopyButton } from "@/components/Reveal";
-import { SectionHead, StepEdge, Tab } from "@/components/Bits";
-import { PostCard, Timeline, clean } from "@/components/Cards";
-import { Arrow, Icon, PixelArt, ROBOT_A, iconByName } from "@/components/PixelArt";
+import { CopyButton } from "@/components/Reveal";
+import { Chevron, Sprite } from "@/components/Sprite";
+import { Mosaic, Pastel, UnlearningClients, type Tone } from "@/components/home/Art";
+import { Carousel } from "@/components/home/Carousel";
+import { Headline } from "@/components/home/Headline";
+import { InView, Ripple, Roll, ScrollText } from "@/components/home/Motion";
+import { Postcard } from "@/components/home/Postcard";
+import { ShineCard } from "@/components/home/ShineCard";
+import { SocialIcon, hasSocialIcon } from "@/components/home/SocialIcon";
+import { SideNav } from "@/components/home/SideNav";
+import { Towers } from "@/components/home/Towers";
+import { RefusalSummary } from "@/components/RefusalFigures";
+import { clean, fmtMonth } from "@/components/Cards";
 import {
-  formatCitation,
-  getDomains,
-  getExperiments,
   getFeaturedProjects,
-  getGallery,
-  getPost,
   getProfile,
   getProjects,
   getPublications,
-  getPublishedPosts,
   getTimeline,
   getTools,
 } from "@/lib/content";
-import { SHOW, isHidden } from "@/lib/sections";
-import { readingTimeMinutes } from "@/lib/utils";
+import { SHOW } from "@/lib/sections";
+import type { SpriteName } from "@/lib/sprites";
 
-const FOCUS_ROWS: FocusNode[][] = [
-  [
-    { id: "safety", label: "LLM safety", icon: "eye", core: true },
-    { id: "multi", label: "Multilingual NLP", icon: "chat", core: true },
-    { id: "steer", label: "Activation steering", icon: "steer", core: true },
-  ],
-  [
-    { id: "lowres", label: "Low-resource languages" },
-    { id: "eval", label: "LLM evaluation", icon: "flask", core: true },
-    { id: "kg", label: "Knowledge graphs", icon: "graph", core: true },
-    { id: "unlearn", label: "Machine unlearning" },
-  ],
-  [
-    { id: "fed", label: "Federated learning" },
-    { id: "agents", label: "Agentic AI", icon: "agent", core: true },
-    { id: "mcp", label: "MCP tool servers" },
-    { id: "rag", label: "Retrieval" },
-  ],
-];
-const FOCUS_EDGES: [string, string][] = [
-  ["safety", "multi"],
-  ["safety", "eval"],
-  ["safety", "steer"],
-  ["multi", "lowres"],
-  ["multi", "eval"],
-  ["steer", "kg"],
-  ["steer", "agents"],
-  ["kg", "agents"],
-  ["kg", "rag"],
-  ["eval", "agents"],
-  ["agents", "mcp"],
-  ["agents", "rag"],
-  ["unlearn", "fed"],
-  ["unlearn", "safety"],
+const TICKER: [SpriteName, string][] = [
+  ["cap", "IIT Bhilai"],
+  ["badge", "CODS 2026"],
+  ["languages", "15 Indian languages"],
+  ["shield", "LLM safety"],
+  ["wheel", "Activation steering"],
+  ["eraser", "Machine unlearning"],
+  ["network", "Knowledge graphs"],
+  ["page", "arXiv preprint"],
+  ["medal", "Bronze, IIMOC 2025"],
 ];
 
-const TICKER = [
-  "LLM safety",
-  "multilingual NLP",
-  "activation steering",
-  "knowledge graphs",
-  "agentic AI",
-  "machine unlearning",
-  "LLM evaluation",
-  "MCP tool servers",
-  "low-resource languages",
+const RESEARCH: { id: string; label: string; title: string; text: string; icon: SpriteName; tone: Tone; art: React.ReactNode; links: { label: string; href: string }[] }[] = [
+  {
+    id: "languages",
+    label: "Safety by language",
+    title: "Does safety hold outside English?",
+    text: "In English, the four models we tested refused 89 to 98% of plain harmful requests. Across 15 Indian languages, their averages were 6\u00a0to\u00a050%.",
+    icon: "languages",
+    tone: "orange",
+    art: <RefusalSummary />,
+    links: [{ label: "See the research", href: "/papers/baruah2026refusal" }],
+  },
+  {
+    id: "steering",
+    label: "Steering and facts",
+    title: "Do facts survive steering?",
+    text: "Steering changes how a model writes by nudging its hidden units, and that can bend the facts too. We keep the facts in a knowledge graph and put them back afterwards. Hover or tap a unit in this toy network to steer it.",
+    icon: "wheel",
+    tone: "blue",
+    art: <HeroNet />,
+    links: [{ label: "See the research", href: "/papers/shrivastava2026kggated" }],
+  },
+  {
+    id: "unlearning",
+    label: "Machine unlearning",
+    title: "Can a model be made to forget?",
+    text: "In federated learning, every client holds a different mix of data. I am studying how a shared model can forget some of it, the red squares here, when no two clients look alike. This work is in progress.",
+    icon: "eraser",
+    tone: "amber",
+    art: <UnlearningClients />,
+    links: SHOW.ai ? [{ label: "Read my notes", href: "/ai/machine-unlearning" }] : [],
+  },
 ];
+
+const STEP_ART: [RegExp, SpriteName][] = [
+  [/unlearning/i, "eraser"],
+  [/multilingual/i, "languages"],
+  [/robotics/i, "seedling"],
+  [/fintech/i, "rupee"],
+  [/award/i, "medal"],
+  [/b\.tech/i, "cap"],
+  [/intern/i, "page"],
+];
+const stepArt = (title: string) => STEP_ART.find(([re]) => re.test(title))?.[1] ?? "flask";
+
+const TOOL_GROUPS = [
+  ["language", "Languages", "laptop"],
+  ["framework", "Frameworks", "bricks"],
+  ["model", "Data and ML", "network"],
+  ["infrastructure", "Tooling", "chip"],
+] as const;
 
 export default function HomePage() {
   const profile = getProfile();
-  const papers = getPublications();
+  const [newest] = getPublications();
   const projects = getProjects();
   const featured = [...getFeaturedProjects(), ...projects.filter((p) => !p.featured)].slice(0, 6);
-  const posts = getPublishedPosts();
   const timeline = getTimeline();
   const tools = getTools();
-  const photos = getGallery();
-  const domains = getDomains();
-  const experiments = getExperiments();
-  const firstName = profile?.name.split(" ")[0] ?? "Darsh";
-  const lastName = profile?.name.split(" ").slice(1).join(" ") ?? "";
 
-  const stats = [
-    { n: papers.length, label: "papers & preprints", href: "/papers" },
-    { n: projects.length, label: "projects shipped", href: "/projects" },
-    { n: posts.length, label: "posts written", href: "/blog" },
-  ].filter((s) => !isHidden(s.href));
+  const contacts = profile
+    ? [
+        { name: "GitHub", href: profile.links.github },
+        { name: "LinkedIn", href: profile.links.linkedin },
+        ...(profile.links.others ?? []).map((o) => ({ name: o.label, href: o.href })),
+      ].filter((c): c is { name: string; href: string } => Boolean(c.href))
+    : [];
 
   return (
     <>
       {/* ---------------- Hero ---------------- */}
-      <section className="grid-paper relative overflow-hidden">
-        <div aria-hidden className="hidden lg:block absolute left-0 bottom-20 w-10 h-16 bg-tint" />
-        <div aria-hidden className="hidden lg:block absolute left-10 bottom-20 w-8 h-8 bg-tint" />
-        <div aria-hidden className="hidden lg:block absolute right-0 top-24 w-8 h-20 bg-tint-2" />
-        <div className="wrap pt-12 pb-28 md:pt-16 grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-4 bg-tint-2 px-4 py-3 text-ink">
-              <span className="bob">
-                <PixelArt rows={ROBOT_A} size={36} />
-              </span>
-              <span className="flex items-center gap-2.5 text-cyan">
-                <span className="w-3 h-3 bg-current" />
-                <span className="w-3 h-3 bg-current rounded-full" />
-                <span className="w-0 h-0 border-x-[7px] border-x-transparent border-b-[12px] border-b-current" />
-              </span>
-              <span className="label text-ink-soft">IIT Bhilai · Data Science & AI</span>
-            </div>
+      <section className="hero border-b border-line">
+        <div className="frame overflow-hidden min-h-[40rem] lg:min-h-[min(50rem,max(41rem,calc(100svh-9.5rem)))]">
+          <div aria-hidden className="hidden lg:block absolute left-0 top-0 size-64 rounded-br-full border-b border-r border-line" />
+          <span aria-hidden className="knot hidden lg:block left-0 top-64 -ml-0.5 -mt-0.5" />
+          <span aria-hidden className="knot hidden lg:block left-64 top-0 -ml-0.5" />
 
-            <h1 className="mt-3 font-display font-bold leading-[0.9] tracking-tight text-[clamp(3.4rem,11vw,7rem)]">
-              <span className="inline-block bg-tint px-3 pt-1 pb-2">{firstName}</span>
-              <br />
-              <span className="inline-block bg-tint px-3 pt-1 pb-2 ml-6 md:ml-12">
-                {lastName}
-                <span className="caret ml-2" />
-              </span>
-            </h1>
+          {/* A kite whose string is tied behind the right-hand blocks */}
+          <div aria-hidden className="kite absolute hidden md:block">
+            <Sprite name="kite" px={4} ms={900} />
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--ink)" strokeOpacity=".4">
+              <path d="M0 0C30 30 0 60 100 100" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </div>
 
-            <p className="mt-8 text-2xl md:text-3xl font-semibold leading-snug tracking-tight max-w-xl">
-              I study where language models break,{" "}
-              <span className="bg-orange text-on-accent px-1.5 box-decoration-clone">and how to steer them.</span>
-            </p>
-            <p className="mt-4 text-ink-soft max-w-xl">{profile?.bio}</p>
+          <div aria-hidden className="hidden md:block absolute bottom-0 left-[31%]">
+            <Sprite name="palm" px={3} />
+          </div>
+          <div aria-hidden className="hidden xl:block absolute bottom-0 left-[37%]">
+            <Sprite name="palm" px={2} />
+          </div>
+          <div aria-hidden className="drive absolute bottom-0">
+            <Sprite name="auto" px={2} ms={260} />
+          </div>
+          <Towers mascot={<Sprite name="elephantIdle" px="calc(var(--u) / 28)" ms={3200} className="absolute bottom-0 left-0" />} />
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              {SHOW.projects && (
-                <Link href="/projects" className="btn btn-primary">
-                  See projects <Arrow />
-                </Link>
-              )}
-              <Link href="/papers" className={SHOW.projects ? "btn" : "btn btn-primary"}>
-                Read papers <Arrow />
+          <div className="relative flex flex-col items-center px-5 pt-20 pb-56 text-center lg:pt-24 lg:pb-52">
+            {newest && (
+              <Link href={`/papers/${newest.key}`} className="group flex items-center gap-3 rounded-[4px] border border-line bg-panel p-1.5 pr-4 text-sm font-medium transition-colors hover:bg-[var(--shade)]">
+                <span className="grid size-8 shrink-0 place-items-center rounded-[2px] bg-amber">
+                  <Sprite name={/refusal/i.test(newest.title) ? "shield" : "page"} px={1} />
+                </span>
+                <span className="text-left leading-snug">New paper: {newest.title.split(":")[0]}</span>
+                <Chevron size={8} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              {profile?.links.cv && (
-                <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-                  CV <Arrow />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <Reveal delay={120}>
-            <HeroNet />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- Statement band ---------------- */}
-      <StepEdge variant="a" />
-      <section className="night relative">
-        <div className="wrap py-16 md:py-20 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
-            Evaluate. Steer. Build.
-            <br />
-            Making models trustworthy,
-            <br />
-            <span className="dot" style={{ ["--dot" as string]: "var(--cyan)" }}>
-              then useful
-            </span>
-          </h2>
-          <dl className={`grid gap-px bg-[var(--line)] ${stats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-            {stats.map((s) => (
-              <Link key={s.label} href={s.href} className="group bg-night p-4 hover:bg-night-panel transition-colors duration-100">
-                <dd className="font-display font-bold text-5xl md:text-6xl leading-none text-cyan group-hover:text-orange tabular-nums">
-                  {String(s.n).padStart(2, "0")}
-                </dd>
-                <dt className="mt-3 label text-ink-soft">{s.label}</dt>
-              </Link>
-            ))}
-          </dl>
-        </div>
-        <div className="border-t border-[var(--line)] overflow-hidden py-3" aria-hidden>
-          <div className="marquee label text-ink-soft">
-            {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
-              <span key={i} className="flex items-center gap-6 pr-6">
-                {t}
-                <span className={`w-1.5 h-1.5 ${["bg-orange", "bg-cyan", "bg-pink"][i % 3]}`} />
-              </span>
-            ))}
+            )}
+            <Headline name={profile?.name ?? "Darsh Nandu"} />
+            <p className="mt-7 max-w-[36rem] text-pretty text-lg leading-relaxed text-ink-soft">{profile?.bio}</p>
+            {profile?.links.cv && (
+              <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className="home-btn mt-8">
+                CV <Chevron />
+              </a>
+            )}
           </div>
         </div>
       </section>
-      <StepEdge variant="b" hang />
 
-      {/* ---------------- Focus ---------------- */}
-      <section id="about" className="wrap pt-28 pb-8">
-        <SectionHead
-          tab="Focus"
-          title="When can a model be trusted?"
-          blurb="I look at that from three sides: whether safety holds outside English, whether facts survive when you steer a model, and whether a model can be made to forget."
-        />
-        <Reveal>
-          <FocusGraph rows={FOCUS_ROWS} edges={FOCUS_EDGES} />
-        </Reveal>
-      </section>
-
-      {/* ---------------- Papers ---------------- */}
-      <section id="papers" className="wrap pt-24">
-        <SectionHead tab="Papers" title="Research" href="/papers" linkLabel="All papers" dot="var(--indigo)" tabColor="var(--amber)" />
-        <Reveal>
-          <PaperList papers={papers.slice(0, 3).map((p) => ({ ...p, abstract: clean(p.abstract) || null, bibtex: formatCitation(p) }))} />
-        </Reveal>
-      </section>
-
-      {/* ---------------- Projects ---------------- */}
-      {SHOW.projects && (
-        <>
-          <div className="mt-28">
-            <StepEdge variant="c" />
-          </div>
-          <section
-            id="projects"
-            className="night"
-            style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,0.025) 3px 4px)" }}
-          >
-            <div className="wrap pt-16 pb-24">
-              <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-                <div>
-                  <p className="label text-cyan mb-4">Projects</p>
-                  <h2 className="dot text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--cyan)" }}>
-                    Things I have built
-                  </h2>
-                </div>
-                <Link href="/projects" className="btn btn-cyan">
-                  All {projects.length} projects <Arrow />
-                </Link>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {featured.map((p, i) => (
-                  <Reveal key={p.slug} delay={(i % 3) * 70}>
-                    <ProjectTile project={p} index={i} />
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-          </section>
-          <StepEdge variant="a" hang />
-        </>
-      )}
-
-      {/* ---------------- Writing ---------------- */}
-      <section id="blog" className="wrap pt-32">
-        <SectionHead
-          tab="Blog"
-          title="Notes from the lab"
-          blurb="Write-ups of what I am learning: half lab notebook, half tutorial."
-          href="/blog"
-          linkLabel="All posts"
-          dot="var(--pink)"
-          tabColor="var(--pink)"
-        />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(0, 3).map((p, i) => (
-            <Reveal key={p.slug} delay={i * 70}>
-              <PostCard post={p} index={i} minutes={readingTimeMinutes(getPost(p.slug)?.body ?? "")} />
-            </Reveal>
+      <section aria-label="At a glance" className="border-b border-line overflow-hidden">
+        <div className="marquee">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex">
+              {TICKER.map(([icon, text]) => (
+                <li key={text} className="flex h-24 items-center gap-4 whitespace-nowrap border-r border-line px-8 text-lg font-medium tracking-tight">
+                  <Sprite name={icon} px={2} /> {text}
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
       </section>
 
-      {/* ---------------- AI notes + experiments ---------------- */}
-      <section id="explore" className="wrap pt-28">
-        <SectionHead tab="Explore" title={SHOW.ai ? "Notes and experiments" : "Experiments"} blurb={SHOW.ai ? "Two corners of the site that are less formal than papers and projects." : "A corner of the site that is less formal than the papers."} dot="var(--indigo)" tabColor="var(--indigo)" />
-        <div className={`grid gap-6 ${SHOW.ai ? "md:grid-cols-2" : ""}`}>
-          {SHOW.ai && (
-            <Reveal>
-              <Link href="/ai" className="group relative block h-full p-7 md:p-9 bg-tint overflow-hidden transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1">
-                <div aria-hidden className="absolute right-0 top-0 w-20 h-8 bg-paper" />
-                <div aria-hidden className="absolute right-0 top-8 w-10 h-6 bg-paper" />
-                <p className="label text-indigo-text">AI notes</p>
-                <h3 className="mt-3 font-display font-bold text-4xl md:text-5xl leading-[0.95]">A field guide to AI</h3>
-                <p className="mt-4 text-ink-soft max-w-md">What each area is, what I have done in it, and what I still do not understand.</p>
-                <p className="mt-6 flex flex-wrap gap-2">
-                  {domains.slice(0, 7).map((d) => (
-                    <span key={d.slug} className="flex items-center gap-1.5 px-2 py-1 bg-panel text-sm font-medium">
-                      <Icon name={iconByName(d.icon)} size={14} />
-                      {d.title}
-                    </span>
-                  ))}
-                </p>
-                <p className="mt-7 inline-flex items-center gap-2 font-semibold group-hover:text-accent-text">
-                  Open the guide <Arrow size={11} />
-                </p>
-              </Link>
-            </Reveal>
-          )}
-          <Reveal delay={80}>
-            <Link href="/experiments" className="group relative block h-full p-7 md:p-9 bg-tint-3 overflow-hidden transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1">
-              <div aria-hidden className="absolute right-0 bottom-0 w-24 h-8 bg-paper" />
-              <div aria-hidden className="absolute right-0 bottom-8 w-12 h-6 bg-paper" />
-              <p className="label text-accent-text">Experiments</p>
-              <h3 className="mt-3 font-display font-bold text-4xl md:text-5xl leading-[0.95]">The lab bench</h3>
-              <p className="mt-4 text-ink-soft max-w-md">Toys, small experiments and ideas I wanted to try. Some work. Some are still bubbling.</p>
-              <ul className="mt-6 space-y-1.5 text-sm font-medium">
-                {experiments.slice(0, 4).map((e) => (
-                  <li key={e.slug} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-orange shrink-0" />
-                    {e.title}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-7 inline-flex items-center gap-2 font-semibold group-hover:text-accent-text">
-                Visit the lab <Arrow size={11} />
-              </p>
+      {/* ---------------- Research questions ---------------- */}
+      <section id="about">
+        <div className="border-b border-line">
+          <InView className="frame frame-pad py-24 md:py-36">
+            <h2 className="max-w-5xl font-medium text-[clamp(2.1rem,5vw,4.25rem)] leading-[1.08] tracking-[-0.035em]">
+              <Roll text="When can a model be trusted?" />
+            </h2>
+            <ScrollText
+              className="mt-5 max-w-5xl text-pretty font-medium text-[clamp(1.6rem,3.6vw,3rem)] leading-[1.15] tracking-[-0.03em]"
+              text="I look at that from three sides: the language you ask in, the style you steer it towards, and the data it has been told to forget."
+            />
+            <Knots />
+          </InView>
+        </div>
+        <div className="border-b border-line">
+          <div className="frame lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+            <div className="hidden lg:block p-9 pr-6 border-r border-line">
+              <SideNav items={RESEARCH.map(({ id, label }) => ({ id, label }))} />
+            </div>
+            <div className="divide-y divide-line">
+              {RESEARCH.map((r, i) => (
+                <article key={r.id} id={r.id} className={`frame-pad py-9 grid gap-8 md:gap-9 ${i % 2 ? "md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"}`}>
+                  <div className={`flex flex-col items-start ${i % 2 ? "md:order-2" : ""}`}>
+                    <h3 className="text-[1.75rem] md:text-[2rem] font-medium leading-[1.15] tracking-[-0.025em] text-balance">{r.title}</h3>
+                    <p className="mt-4 text-pretty leading-relaxed text-ink-soft">{r.text}</p>
+                    {r.links.map((l) => (
+                      <Link key={l.href} href={l.href} className="home-btn mt-7">
+                        {l.label} <Chevron />
+                      </Link>
+                    ))}
+                    <Sprite name={r.icon} px={4} className="mt-auto max-md:hidden" />
+                  </div>
+                  <div className={`home-panel ${i % 2 ? "" : "md:order-2"}`}>
+                    <Mosaic tone={r.tone} seed={r.id} cols={r.id === "unlearning" ? 12 : 10} rows={r.id === "unlearning" ? 9 : 10} />
+                    <Ripple strength={0.8} />
+                    <div className="[&_figure]:border-0 [&_figure]:shadow-none">{r.art}</div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Projects ---------------- */}
+      {SHOW.projects && (
+        <section id="projects" className="border-b border-line">
+          <TitleRow title="Things I have built">
+            <Link href="/projects" className="home-btn">
+              {`All ${projects.length} projects`} <Chevron />
             </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------------- Journey + toolbox ---------------- */}
-      <section id="journey" className="wrap pt-28 grid gap-14 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          <Tab color="var(--cyan)">Journey</Tab>
-          <h2 className="dot mt-6 mb-8 text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--cyan)" }}>
-            Changelog
-          </h2>
-          <Timeline items={timeline} />
-        </div>
-        <div>
-          <Tab color="var(--indigo)">
-            <span className="text-white">Toolbox</span>
-          </Tab>
-          <h2 className="dot mt-6 mb-8 text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.05]" style={{ ["--dot" as string]: "var(--indigo)" }}>
-            What I reach for
-          </h2>
-          <BlobField blobs={tools.map((t) => ({ name: t.name, group: t.group, level: t.level }))} />
-          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 label text-ink-soft">
-            {[
-              ["#ffffff", "language"],
-              ["#f9a8e8", "framework"],
-              ["#6fdcdd", "ML & data"],
-              ["#2c2580", "tooling"],
-            ].map(([c, l]) => (
-              <span key={l} className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 border border-line" style={{ background: c }} />
-                {l}
-              </span>
+          </TitleRow>
+          <div className="frame frame-pad py-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p, i) => (
+              <ProjectTile key={p.slug} project={p} index={i} />
             ))}
-            <span>bigger = used more</span>
-          </p>
-        </div>
-      </section>
-
-      {/* ---------------- Off the clock ---------------- */}
-      {photos.length > 0 && (
-        <section id="life" className="wrap pt-28">
-          <SectionHead
-            tab="Off the clock"
-            title="Away from the keyboard"
-            blurb="I travel when I can. A few frames from places I have been, and things I ate there."
-            dot="var(--amber)"
-            tabColor="var(--cyan)"
-          />
-          <PhotoFan photos={photos} />
+          </div>
         </section>
       )}
 
-      {/* ---------------- Contact ---------------- */}
-      <section id="contact" className="wrap pt-28">
-        <div className="relative bg-tint p-8 md:p-14 overflow-hidden">
-          <div aria-hidden className="absolute right-0 top-0 w-24 h-10 bg-paper" />
-          <div aria-hidden className="absolute right-0 top-10 w-12 h-8 bg-paper" />
-          <div aria-hidden className="absolute left-0 bottom-0 w-16 h-6 bg-paper" />
-          <p className="label text-indigo-text flex items-center gap-2">
-            <Icon name="chat" size={16} /> Contact
-          </p>
-          <h2 className="mt-4 font-display font-bold text-5xl md:text-7xl leading-[0.95] max-w-3xl">Say hello, or send a hard question.</h2>
-          <p className="mt-5 text-ink-soft max-w-xl">
-            I am happy to talk about research collaborations, internships, or anything on this site that made you curious.
-          </p>
-          {profile && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${profile.email}`} className="btn btn-indigo">
-                {profile.email} <Arrow />
-              </a>
-              <CopyButton text={profile.email} label="Copy address" className="btn bg-panel" />
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="btn bg-panel">
-                GitHub <Arrow />
-              </a>
-              {profile.links.linkedin && (
-                <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="btn bg-panel">
-                  LinkedIn <Arrow />
-                </a>
-              )}
-            </div>
-          )}
+      {/* ---------------- Journey and toolbox ---------------- */}
+      <section id="journey" className="border-b border-line">
+        <TitleRow title="Journey" />
+        <Carousel label="Journey">
+          {timeline.map((t, i) => (
+            <ShineCard key={t.version + t.title} className="group flex h-full flex-col border border-line bg-panel">
+              <i aria-hidden className="glare" />
+              <div className="relative p-6">
+                <p className="label inline-block bg-ink px-2 py-1 text-paper">
+                  {fmtMonth(t.start)}
+                  {t.end && t.end !== t.start ? ` to ${t.end === "present" ? "now" : fmtMonth(t.end)}` : ""}
+                </p>
+                <h3 className="mt-5 border-t border-line pt-5 text-2xl font-medium leading-snug tracking-tight text-balance">{t.title}</h3>
+                <p className="mt-2 text-[0.95rem] font-medium text-accent-text">{t.organisation}</p>
+                {clean(t.summary) && <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft text-pretty">{clean(t.summary)}</p>}
+              </div>
+              <Pastel index={i} name={stepArt(t.title)} />
+            </ShineCard>
+          ))}
+        </Carousel>
+        <div className="border-t border-line">
+          <dl className="frame grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
+            {TOOL_GROUPS.map(([group, label, icon]) => (
+              <div key={group} className="group bg-paper frame-pad py-9">
+                <dt className="text-[0.95rem] text-ink-soft">
+                  <span aria-hidden className="mb-5 grid h-14 items-end justify-start transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
+                    <Sprite name={icon} px={2} />
+                  </span>
+                  {label}
+                </dt>
+                <dd>
+                  <ul className="mt-2.5 text-[1.05rem] font-medium leading-[1.6] md:text-xl md:leading-[1.55] tracking-[-0.015em]">
+                    {tools
+                      .filter((t) => t.group === group)
+                      .map((t) => (
+                        <li key={t.name}>{t.name}</li>
+                      ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+
+      {/* ---------------- Contact ---------------- */}
+      {profile && (
+        <section id="contact" className="border-b border-line">
+          <div className="frame grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
+            <InView className="frame-pad flex flex-col items-start py-14 md:py-20">
+              <h2 className="font-medium text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.06] tracking-[-0.035em]">
+                <Roll text="Say hello, or send a hard question." />
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft text-pretty">
+                I am happy to talk about research collaborations, internships, or anything on this site that made you curious.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a href={`mailto:${profile.email}`} className="home-btn !bg-orange text-on-accent hover:!bg-amber">
+                  {profile.email} <Chevron />
+                </a>
+                <CopyButton text={profile.email} label="Copy address" className="link cursor-pointer font-medium" />
+              </div>
+              <ul className="-ml-2.5 mt-auto flex flex-wrap pt-12">
+                {contacts.map((c) => (
+                  <li key={c.name}>
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="social" data-plain={!hasSocialIcon(c.name) || undefined}>
+                      {hasSocialIcon(c.name) && <SocialIcon name={c.name} />}
+                      <span className="social-name">
+                        <span>{c.name}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </InView>
+            <div className="relative grid place-items-center overflow-hidden px-5 py-14 md:px-9 md:py-20">
+              {/* Two patterns, so the squares stay square on the taller phone panel */}
+              <span className="absolute inset-0 md:hidden">
+                <Mosaic tone="orange" seed="hello" cols={8} rows={10} />
+              </span>
+              <span className="absolute inset-0 max-md:hidden">
+                <Mosaic tone="orange" seed="hello there" cols={12} rows={9} />
+              </span>
+              <Ripple />
+              <Postcard />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

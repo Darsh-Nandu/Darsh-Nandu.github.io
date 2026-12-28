@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fmtDate } from "@/components/Cards";
-import { PixelCover } from "@/components/Bits";
+import { CoverBand } from "@/components/Bits";
 import { CopyLink } from "@/components/CopyLink";
 import { Markdown } from "@/components/Markdown";
 import { getPost, getPublishedPosts } from "@/lib/content";
@@ -32,7 +32,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
-      <PixelCover seed={post.slug} cols={64} rows={6} className="block w-full h-28 md:h-40" />
+      <CoverBand seed={post.slug} rows={6} className="h-28 md:h-40" />
       {/* On wide screens the details sit beside the text and take no height, so they never push the article down */}
       <header className="wrap">
         <div className="relative pt-8">
@@ -70,26 +70,28 @@ export default async function PostPage({ params }: Props) {
           </dl>
         </div>
       </header>
-      <div className="wrap pt-10">
+      <div className="wrap pb-24 pt-10">
         <div className="prose article">
           <Markdown source={post.body} skipTitle={post.title} />
         </div>
-        <nav className="mx-auto mt-20 grid max-w-[44rem] gap-6 border-t border-line pt-8 sm:grid-cols-2" aria-label="More posts">
-          {older ? (
-            <Link href={`/blog/${older.slug}`} className="group block">
-              <span className="text-sm text-ink-soft">Older</span>
-              <span className="mt-1 block font-medium group-hover:text-accent-text">{older.title}</span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {newer && (
-            <Link href={`/blog/${newer.slug}`} className="group block sm:text-right">
-              <span className="text-sm text-ink-soft">Newer</span>
-              <span className="mt-1 block font-medium group-hover:text-accent-text">{newer.title}</span>
-            </Link>
-          )}
-        </nav>
+        {(older || newer) && (
+          <nav className="mx-auto mt-20 grid max-w-[44rem] gap-6 border-t border-line pt-8 sm:grid-cols-2" aria-label="More posts">
+            {older ? (
+              <Link href={`/blog/${older.slug}`} className="group block">
+                <span className="text-sm text-ink-soft">Older</span>
+                <span className="mt-1 block font-medium group-hover:text-accent-text">{older.title}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {newer && (
+              <Link href={`/blog/${newer.slug}`} className="group block sm:text-right">
+                <span className="text-sm text-ink-soft">Newer</span>
+                <span className="mt-1 block font-medium group-hover:text-accent-text">{newer.title}</span>
+              </Link>
+            )}
+          </nav>
+        )}
       </div>
     </article>
   );

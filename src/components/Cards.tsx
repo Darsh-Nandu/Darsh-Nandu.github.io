@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { Arrow } from "@/components/PixelArt";
-import { PixelCover } from "@/components/Bits";
-import type { Post, TimelineItem } from "@/lib/schemas";
+import type { TimelineItem } from "@/lib/schemas";
 
 /** Hides unfinished-content markers so drafts never leak into the UI. */
 export function clean(text?: string | null) {
@@ -12,45 +10,9 @@ export function fmtDate(d: string) {
   return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function fmtMonth(d: string) {
+export function fmtMonth(d: string) {
   const [y, m] = d.split("-");
   return m ? `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1]} ${y}` : y;
-}
-
-export function PostCard({ post, minutes, index = 0 }: { post: Post; minutes?: number; index?: number }) {
-  return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className={`group block bg-panel border border-line transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1 ${
-        index % 2 ? "hover:rotate-[0.8deg]" : "hover:-rotate-[0.8deg]"
-      } hover:shadow-[6px_6px_0_var(--ink)]`}
-    >
-      <PixelCover seed={post.slug} className="block w-full h-36" />
-      <div className="p-5">
-        <p className="flex items-center gap-2 label text-ink-soft">
-          <time dateTime={post.date}>{fmtDate(post.date)}</time>
-          {minutes ? (
-            <>
-              <span className="w-1 h-1 bg-orange" />
-              {minutes} min read
-            </>
-          ) : null}
-        </p>
-        <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight group-hover:text-accent-text">{post.title}</h3>
-        <p className="mt-2 text-sm text-ink-soft leading-relaxed line-clamp-3">{post.summary}</p>
-        <div className="mt-4 flex items-end justify-between gap-3">
-          <p className="flex flex-wrap gap-1.5">
-            {post.tags.slice(0, 3).map((t) => (
-              <span key={t} className="chip">
-                {t}
-              </span>
-            ))}
-          </p>
-          <Arrow size={11} className="shrink-0 transition-transform duration-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </div>
-      </div>
-    </Link>
-  );
 }
 
 const KIND_COLOR: Record<string, string> = {

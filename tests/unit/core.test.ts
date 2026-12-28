@@ -3,7 +3,7 @@ import { steppedCornerPoints, radiusForLevel } from "@/lib/geometry";
 import { contrastRatio, passesContrast } from "@/lib/contrast";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { getPublications } from "@/lib/content";
+import { formatCitation, getPublications } from "@/lib/content";
 import {
   projectSchema,
   publicationSchema,
@@ -192,5 +192,14 @@ describe("schemas", () => {
     const entries = (readFileSync(join(process.cwd(), "content/research/publications.bib"), "utf8").match(/^@\w+\{/gm) ?? []).length;
     expect(entries).toBeGreaterThan(0);
     expect(getPublications().length).toBe(entries);
+  });
+
+  it("cites every publication with an entry type and venue field BibTeX knows", () => {
+    for (const p of getPublications()) {
+      const cite = formatCitation(p);
+      expect(cite).toMatch(/^@(article|inproceedings|misc)\{/);
+      expect(cite).toContain(`title = {{${p.title}}}`);
+      if (p.venue) expect(cite).toMatch(/\b(journal|booktitle|howpublished) = \{/);
+    }
   });
 });

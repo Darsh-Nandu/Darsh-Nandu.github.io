@@ -15,6 +15,8 @@ import {
   photoSchema,
   domainSchema,
   experimentSchema,
+  appSchema,
+  type App,
   type Photo,
   type Domain,
   type Experiment,
@@ -251,17 +253,36 @@ function mapBibType(t: string): "journal" | "conference" | "workshop" | "preprin
   return m[t] || "preprint";
 }
 
+/** The write-up for a paper's page, from content/research/<key>.md. Optional:
+ *  a paper without one still gets a page from its BibTeX entry. */
+export function getPaperNote(key: string): { summary?: string; body: string } | null {
+  const note = readCollection("research", []).find((n) => n.data.slug === key);
+  if (!note) return null;
+  return { summary: typeof note.data.summary === "string" ? note.data.summary : undefined, body: note.body };
+}
+
+/** The standard BibTeX entry for each type, and the field that holds its venue.
+ *  BibTeX skips names it does not know, such as @preprint or "venue". */
+const BIBTEX: Record<Publication["type"], [entry: string, venue: string]> = {
+  journal: ["article", "journal"],
+  conference: ["inproceedings", "booktitle"],
+  workshop: ["inproceedings", "booktitle"],
+  preprint: ["misc", "howpublished"],
+  thesis: ["misc", "howpublished"],
+};
+
 export function formatCitation(pub: Publication): string {
+  const [entry, venue] = BIBTEX[pub.type];
   const authors = pub.authors.join(" and ");
   const fields: string[] = [
-    `title = {${pub.title}}`,
+    `title = {{${pub.title}}}`, // the second pair keeps capitals such as "LLMs"
     `author = {${authors}}`,
     `year = {${pub.year}}`,
   ];
-  if (pub.venue) fields.push(`venue = {${pub.venue}}`);
+  if (pub.venue) fields.push(`${venue} = {${pub.venue}}`);
   if (pub.doi) fields.push(`doi = {${pub.doi}}`);
   if (pub.url) fields.push(`url = {${pub.url}}`);
-  return `@${pub.type}{${pub.key},\n  ${fields.join(",\n  ")}\n}`;
+  return `@${entry}{${pub.key},\n  ${fields.join(",\n  ")}\n}`;
 }
 
 // ---------- Timeline ----------
@@ -347,6 +368,17 @@ export function getExperiment(slug: string) {
   return getExperiments().find((e) => e.slug === slug);
 }
 
+// ---------- Apps ----------
+/** One YAML file each in content/apps. A mistake in one stops the build. */
+export function getApps(): App[] {
+  const dir = join(CONTENT_DIR, "apps");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".yaml") && !f.startsWith("_"))
+    .map((f) => appSchema.parse({ slug: f.replace(/\.yaml$/, ""), ...readYaml<object>(`apps/${f}`) }))
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}
+
 // ---------- Gallery ----------
 export function getGallery(): Photo[] {
   const data = readYaml<{ photos: unknown[] }>("data/gallery.yaml");
@@ -412,7 +444,15 @@ export function buildSearchIndex() {
     type: "experiment" as const,
     href: `/experiments/${e.slug}`,
   }));
-  return [...projects, ...posts, ...pubs, ...domains, ...experiments].filter((item) => !isHidden(item.href));
+  const apps = getApps().map((a) => ({
+    id: `app:${a.slug}`,
+    title: `${a.name}: ${a.tagline}`,
+    summary: a.summary,
+    tags: [...a.about, ...a.facts.map((f) => f.label)],
+    type: "app" as const,
+    href: `/apps#${a.slug}`,
+  }));
+  return [...projects, ...posts, ...pubs, ...domains, ...apps, ...experiments].filter((item) => !isHidden(item.href));
 }
 
 export type SearchResult = {

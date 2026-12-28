@@ -16,9 +16,9 @@ From 13 to 16 December I was at CODS 2026, the 14th ACM IKDD International Confe
 
 ## What we presented
 
-Our paper is called *Refusal Does Not Transfer: Why Safety Guardrails Fail in Indian Language LLMs*. The question behind it is simple. If a language model refuses a harmful request in English, does it still refuse when the same request comes in Hindi or Tamil?
+Our paper is called [Refusal Does Not Transfer: Why Safety Guardrails Fail in Indian Language LLMs](/papers/baruah2026refusal/). The question behind it is simple. If a language model refuses a harmful request in English, does it still refuse when the same request comes in Hindi or Tamil?
 
-Mostly, it does not. The four open models we tested refused 89 to 98% of harmful requests in English, but only 6 to 50% across 15 Indian languages. They understood the languages well enough to answer harmless questions, so understanding was not the problem. I explain the study step by step, with diagrams, in [a separate post](/blog/refusal-does-not-transfer).
+Mostly, it does not. The four open models we tested refused 89 to 98% of harmful requests in English, but only 6 to 50% across 15 Indian languages. They understood the languages well enough to answer harmless questions, so understanding was not the problem. The main results, with charts, are on [the paper's research page](/papers/baruah2026refusal/).
 
 ## Explaining it in person
 

@@ -110,6 +110,25 @@ export const experimentSchema = z.object({
   demo: z.string().optional(),
 });
 
+const appImage = z.string().regex(/^[\w-]+\.(webp|png|jpg|svg)$/, "File name only: pictures live in public/apps/<slug>/");
+export const appSchema = z.object({
+  slug: slugRule,
+  order: z.number().int().default(0),
+  name: z.string().min(1).max(40),
+  tagline: z.string().min(1).max(80),
+  summary: z.string().min(1).max(400),
+  about: z.array(z.string()).default([]),
+  tone: z.enum(["orange", "blue", "green", "amber", "indigo", "pink"]),
+  code: z.string().url(),
+  site: z.string().url().optional(),
+  install: z.string().optional(),
+  terminal: z.object({ label: z.string(), note: z.string(), command: z.string(), lines: z.array(z.string()) }).optional(),
+  shots: z
+    .array(z.object({ label: z.string(), note: z.string(), light: appImage, dark: appImage, width: z.number().int(), height: z.number().int() }))
+    .default([]),
+  facts: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
+});
+
 export const linkSchema = z.object({ label: z.string(), href: z.string().url() });
 
 export const profileSchema = z.object({
@@ -136,3 +155,4 @@ export type Profile = z.infer<typeof profileSchema>;
 export type Photo = z.infer<typeof photoSchema>;
 export type Domain = z.infer<typeof domainSchema>;
 export type Experiment = z.infer<typeof experimentSchema>;
+export type App = z.infer<typeof appSchema>;

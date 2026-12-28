@@ -3,13 +3,14 @@ import { Geist, Geist_Mono, Pixelify_Sans, Silkscreen } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { buildSearchIndex, getProfile } from "@/lib/content";
+import { buildSearchIndex, getApps, getExperiments, getProfile, getPublications, getPublishedPosts } from "@/lib/content";
 import { isHidden } from "@/lib/sections";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const pixelify = Pixelify_Sans({ variable: "--font-pixelify", subsets: ["latin"], weight: ["400", "600", "700"] });
 const silkscreen = Silkscreen({ variable: "--font-silkscreen", subsets: ["latin"], weight: ["400", "700"] });
+import { splitTitle } from "@/lib/papers";
 
 export const metadata: Metadata = {
   title: { template: "%s · Darsh Nandu", default: "Darsh Nandu | LLM safety, agents and evaluation" },
@@ -23,7 +24,21 @@ const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const profile = getProfile();
-  const searchItems = buildSearchIndex().map(({ title, type, href }) => ({ title, type, href }));
+  const searchItems = buildSearchIndex().map(({ title, type, href, summary, tags }) => {
+    const [head, rest] = type === "publication" ? splitTitle(title) : [title];
+    return { title: head, type, href, words: [rest, ...tags, summary].join(" ") };
+  });
+  const menus = {
+    "/papers": getPublications().slice(0, 4).map((p) => ({ label: p.title.split(":")[0], href: `/papers/${p.key}` })),
+    "/apps": getApps().slice(0, 4).map((a) => ({ label: `${a.name}: ${a.tagline}`, href: `/apps#${a.slug}` })),
+    "/experiments": getExperiments().slice(0, 4).map((e) => ({ label: e.title, href: `/experiments/${e.slug}` })),
+    "/blog": getPublishedPosts().slice(0, 4).map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
+    "/#about": [
+      { label: "What I study", href: "/#about" },
+      { label: "Journey", href: "/#journey" },
+      { label: "Contact", href: "/#contact" },
+    ],
+  };
   return (
     <html
       lang="en"
@@ -43,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Nav searchItems={searchItems} hidden={["/projects", "/ai"].filter(isHidden)} />
+        <Nav searchItems={searchItems} menus={menus} hidden={["/projects", "/ai"].filter(isHidden)} />
         <main id="content" className="flex-1">
           {children}
         </main>

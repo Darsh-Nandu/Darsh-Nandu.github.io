@@ -13,4 +13,7 @@ links:
   others:
     - label: OpenReview
       href: https://openreview.net/profile?id=~Darsh_Rohit_Nandu1
+    # More profiles go here. These labels have an icon: X, Instagram, YouTube, Discord.
+    # - label: X
+    #   href: https://x.com/your-username
 showCgpa: true

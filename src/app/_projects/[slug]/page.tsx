@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/Cards";
-import { PixelCover, Status, Tab } from "@/components/Bits";
+import { CoverBand, Status, Tab } from "@/components/Bits";
 import { ProjectRow } from "@/components/ProjectTile";
 import { Arrow } from "@/components/PixelArt";
 import { Markdown } from "@/components/Markdown";
@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
           </p>
         )}
       </PageHeader>
-      <PixelCover seed={project.slug} cols={64} rows={8} className="block w-full h-40 md:h-56" />
+      <CoverBand seed={project.slug} rows={8} className="h-40 md:h-56" />
       {detail && (
         <section className="wrap pt-12">
           <Tab color="var(--orange)">Write-up</Tab>
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
       </div>
-      <div className="wrap pt-14">
+      <div className="wrap pt-14 pb-24">
         <Link href="/projects" className="link font-semibold">
           ← All projects
         </Link>

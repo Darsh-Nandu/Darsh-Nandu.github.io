@@ -85,7 +85,7 @@ export default async function DomainPage({ params }: Props) {
         </aside>
       </div>
 
-      <nav className="wrap mt-14 pt-6 border-t border-line grid gap-4 sm:grid-cols-3" aria-label="More areas">
+      <nav className="wrap mt-14 pt-6 pb-24 border-t border-line grid gap-4 sm:grid-cols-3" aria-label="More areas">
         {prev ? (
           <Link href={`/ai/${prev.slug}`} className="group block">
             <span className="label text-ink-soft">← Previous area</span>

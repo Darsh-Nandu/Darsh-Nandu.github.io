@@ -1,4 +1,3 @@
-import { Icon } from "@/components/PixelArt";
 
 /* Header illustrations for the AI notes and Experiments pages. Decorative
    only; hidden from assistive tech and shown on desktop widths. */
@@ -56,51 +55,6 @@ export function AtlasHeader() {
             </g>
           ))}
         </svg>
-      </div>
-    </div>
-  );
-}
-
-// A lab bench: three flasks with rising bubbles, on a shelf.
-const FLASKS: { x: number; size: number; color: string }[] = [
-  { x: 70, size: 104, color: "var(--orange)" },
-  { x: 215, size: 150, color: "var(--cyan)" },
-  { x: 390, size: 118, color: "var(--pink)" },
-];
-
-export function LabHeader() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute left-0 bottom-0 w-24 h-6 bg-tint-3" />
-      <div className="absolute left-0 bottom-6 w-10 h-6 bg-tint-3" />
-      <div className={BOX}>
-        {/* shelf */}
-        <div className="absolute left-4 right-4 bottom-6 h-2 bg-ink" />
-        <div className="absolute left-10 bottom-0 w-2 h-6 bg-ink" />
-        <div className="absolute right-10 bottom-0 w-2 h-6 bg-ink" />
-        {FLASKS.map((f, i) => (
-          <div key={i} className="absolute bottom-8 text-ink" style={{ left: f.x, ["--px-accent" as string]: f.color }}>
-            <Icon name="flask" size={f.size} />
-            {[0, 1, 2, 3].map((b) => (
-              <span
-                key={b}
-                className="pulse lab-bubble absolute"
-                style={{
-                  left: f.size * (0.36 + b * 0.09),
-                  bottom: f.size * 0.92,
-                  width: b % 2 ? 6 : 8,
-                  height: b % 2 ? 6 : 8,
-                  background: f.color,
-                  animationDelay: `${-(i * 0.9 + b * 0.75)}s`,
-                }}
-              />
-            ))}
-          </div>
-        ))}
-        {/* a few sparks */}
-        {[[30, 40], [180, 20], [350, 50], [480, 90]].map(([x, y], i) => (
-          <span key={i} className="pulse absolute w-1.5 h-1.5 bg-amber animate-[blink_1.6s_steps(1)_infinite]" style={{ left: x, top: y, animationDelay: `${-i * 0.4}s` }} />
-        ))}
       </div>
     </div>
   );

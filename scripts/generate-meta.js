@@ -48,24 +48,7 @@ const projects = projectsRaw.map((p) => ({
 const bibRaw = fs.existsSync(path.join(CONTENT, "research/publications.bib"))
   ? fs.readFileSync(path.join(CONTENT, "research/publications.bib"), "utf8")
   : "";
-const publications = [];
-if (bibRaw) {
-  const entries = bibRaw.split(/\n@/).filter((e) => e.trim());
-  for (const e of entries) {
-    const m = /^(\w+)\s*\{\s*([^,\s]+)\s*,([\s\S]*)\}$/.exec(e);
-    if (!m) continue;
-    const fields = {};
-    for (const line of m[3].split(",")) {
-      const kv = line.split("=");
-      if (kv.length === 2) fields[kv[0].trim()] = kv[1].trim().replace(/^\{|\}$/g, "");
-    }
-    publications.push({
-      key: m[2],
-      title: fields.title || "",
-      year: fields.year || new Date().getFullYear(),
-    });
-  }
-}
+const publications = [...bibRaw.matchAll(/^@\w+\s*\{\s*([^,\s]+)\s*,/gm)].map((m) => ({ key: m[1] }));
 
 // Posts
 const postsDir = path.join(CONTENT, "posts");
@@ -84,7 +67,7 @@ if (fs.existsSync(postsDir)) {
 
 // Sections whose page folder is renamed to _name are hidden (see src/lib/sections.ts)
 const shown = (route) => fs.existsSync(path.join(ROOT, "src/app", route.split("/")[1] ?? ""));
-const staticRoutes = ["", "/papers", "/projects", "/ai", "/experiments", "/blog"];
+const staticRoutes = ["", "/papers", "/projects", "/ai", "/apps", "/experiments", "/blog"];
 const mdSlugs = (dir) => {
   const full = path.join(CONTENT, dir);
   return fs.existsSync(full)

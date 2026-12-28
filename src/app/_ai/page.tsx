@@ -29,7 +29,7 @@ export default function AiPage() {
         </p>
       </PageHeader>
 
-      <div className="wrap pt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="wrap pt-12 pb-24 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {domains.map((d, i) => {
           const color = TILE_COLORS[(d.tile - 1) % TILE_COLORS.length];
           const ready = d.status === "written";

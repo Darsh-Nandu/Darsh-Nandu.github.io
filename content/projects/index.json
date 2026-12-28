@@ -1,40 +1,166 @@
 [
   {
-    "slug": "meridian",
-    "title": "Meridian",
-    "summary": "A software engineering agent built from scratch: custom agent loop, namespace sandbox, and an eval harness the agent cannot game.",
-    "category": "Agents",
+    "slug": "blog-writing-agent",
+    "title": "Blog Writing Agent",
+    "summary": "Turns a topic into a researched post with numbered sources. It stops twice so you can change the plan.",
+    "category": "AI agents and pipelines",
     "status": "Active",
     "year": 2026,
     "tags": [
       "agents",
-      "evals",
-      "sandboxing",
+      "web research",
+      "writing"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/Blog-Writing-Agent",
+      "demo": "https://darsh-nandu.github.io/Blog-Writing-Agent/",
+      "paper": null
+    },
+    "icon": "chat",
+    "tile": 2,
+    "featured": false,
+    "order": 1,
+    "stack": [
+      "LangGraph",
+      "FastAPI",
+      "React",
+      "Ollama"
+    ]
+  },
+  {
+    "slug": "ai-failover",
+    "title": "AI Failover",
+    "summary": "One address for every language model. When a provider is down or slow, the next one answers. Each team gets its own budget.",
+    "category": "AI agents and pipelines",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "llm gateway",
+      "failover",
+      "budgets"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/ai-failover",
+      "demo": "https://darsh-nandu.github.io/ai-failover/",
+      "paper": null
+    },
+    "icon": "graph",
+    "tile": 3,
+    "featured": false,
+    "order": 2,
+    "stack": [
+      "TypeScript",
+      "PostgreSQL",
+      "OpenTelemetry"
+    ]
+  },
+  {
+    "slug": "minigpt",
+    "title": "MiniGPT",
+    "summary": "A small GPT written from scratch in PyTorch. It writes one letter at a time by looking back at the ones before it.",
+    "category": "AI from scratch",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "transformers",
+      "language models",
       "from scratch"
     ],
     "links": {
-      "repository": "https://github.com/Darsh-Nandu/meridian",
+      "repository": "https://github.com/Darsh-Nandu/MiniGPT-Character-Level-Language-Model-from-Scratch",
       "demo": null,
       "paper": null
     },
-    "icon": "shield",
-    "tile": 8,
-    "featured": true,
-    "order": 0,
+    "icon": "doc",
+    "tile": 6,
+    "featured": false,
+    "order": 3,
     "stack": [
-      "Python",
-      "Pydantic",
-      "Gemini API",
-      "Bubblewrap",
-      "Typer",
-      "pytest"
+      "PyTorch"
+    ]
+  },
+  {
+    "slug": "lora-from-scratch",
+    "title": "LoRA From Scratch",
+    "summary": "Fine-tuning that leaves the original model alone. All the learning goes into an add-on 0.24% of its size.",
+    "category": "AI from scratch",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "lora",
+      "fine-tuning",
+      "from scratch"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/Low-Rank-Adaptation-From-Scratch",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "graph",
+    "tile": 7,
+    "featured": false,
+    "order": 4,
+    "stack": [
+      "PyTorch",
+      "Jupyter"
+    ]
+  },
+  {
+    "slug": "knowledge-distillation",
+    "title": "Knowledge Distillation",
+    "summary": "A small network learns from a larger one. Its twin, which never met the teacher, shows how much that helps.",
+    "category": "AI from scratch",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "distillation",
+      "from scratch"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/Knowledge-Distillation-PyTorch",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "flask",
+    "tile": 5,
+    "featured": false,
+    "order": 5,
+    "stack": [
+      "PyTorch",
+      "Jupyter"
+    ]
+  },
+  {
+    "slug": "corrective-rag",
+    "title": "Corrective RAG",
+    "summary": "Grades what a search brings back before a model may use it. Weak passages are dropped, and the web is the backup.",
+    "category": "AI agents and pipelines",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "rag",
+      "retrieval"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/Corrective-Retrieval-Augmented-Generation",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "search",
+    "tile": 4,
+    "featured": false,
+    "order": 6,
+    "stack": [
+      "LangGraph",
+      "FAISS",
+      "Ollama"
     ]
   },
   {
     "slug": "neural-network-debugger",
     "title": "Neural Network Debugger",
-    "summary": "Wraps any PyTorch or HuggingFace model in an Inspector for probing, attribution, causal patching and sparse-autoencoder analysis.",
-    "category": "Safety & interpretability",
+    "summary": "Opens up PyTorch and Hugging Face models: see what each layer would answer, and find what caused it.",
+    "category": "Interpretability and tooling",
     "status": "Active",
     "year": 2026,
     "tags": [
@@ -49,10 +175,9 @@
     },
     "icon": "graph",
     "tile": 1,
-    "featured": true,
-    "order": 3,
+    "featured": false,
+    "order": 7,
     "stack": [
-      "Python",
       "PyTorch",
       "Transformers",
       "Plotly"
@@ -61,142 +186,54 @@
   {
     "slug": "data-quality-kit",
     "title": "DataQualityKit",
-    "summary": "Library and CLI that audits datasets on six quality checks, detects train-vs-production drift and writes Plotly reports.",
-    "category": "Data & evaluation",
+    "summary": "Checks a table before you train on it. It shows which rows are wrong, and where each problem starts and ends.",
+    "category": "Interpretability and tooling",
     "status": "Active",
     "year": 2026,
     "tags": [
       "data quality",
-      "drift detection",
-      "ci"
+      "drift detection"
     ],
     "links": {
       "repository": "https://github.com/Darsh-Nandu/data-quality-kit",
-      "demo": null,
+      "demo": "https://darsh-nandu.github.io/data-quality-kit/",
       "paper": null
     },
     "icon": "flask",
     "tile": 7,
-    "featured": true,
-    "order": 4,
-    "stack": [
-      "Python",
-      "pandas",
-      "polars",
-      "Plotly",
-      "SQLAlchemy"
-    ]
-  },
-  {
-    "slug": "ast-surgeon",
-    "title": "AST Surgeon",
-    "summary": "Indexes code as tree-sitter AST chunks into a vector store and re-embeds only what changed, with a live file watcher.",
-    "category": "Retrieval & memory",
-    "status": "Active",
-    "year": 2026,
-    "tags": [
-      "rag",
-      "tree-sitter",
-      "code intelligence"
-    ],
-    "links": {
-      "repository": "https://github.com/Darsh-Nandu/ast-surgeon",
-      "demo": "https://pypi.org/project/ast-surgeon",
-      "paper": null
-    },
-    "icon": "search",
-    "tile": 3,
-    "featured": true,
-    "order": 5,
-    "stack": [
-      "Python",
-      "tree-sitter",
-      "ChromaDB",
-      "Qdrant",
-      "sentence-transformers"
-    ]
-  },
-  {
-    "slug": "ai-system-design",
-    "title": "AI System Design",
-    "summary": "Seven AI system designs with reference implementations and tests: RAG, agents, evals, guardrails and data pipelines.",
-    "category": "Design & systems",
-    "status": "Active",
-    "year": 2026,
-    "tags": [
-      "system design",
-      "rag",
-      "agents",
-      "guardrails"
-    ],
-    "links": {
-      "repository": "https://github.com/Darsh-Nandu/AI-System-Design",
-      "demo": null,
-      "paper": null
-    },
-    "icon": "doc",
-    "tile": 6,
-    "featured": true,
-    "order": 6,
-    "stack": [
-      "Python",
-      "Docker"
-    ]
-  },
-  {
-    "slug": "blog-writing-agent",
-    "title": "Blog Writing Agent",
-    "summary": "LangGraph agent that researches a topic with Tavily and drafts a citation-grounded post, with two human review checkpoints.",
-    "category": "Agents",
-    "status": "Active",
-    "year": 2026,
-    "tags": [
-      "agents",
-      "web research",
-      "writing"
-    ],
-    "links": {
-      "repository": "https://github.com/Darsh-Nandu/Blog-Writing-Agent",
-      "demo": null,
-      "paper": null
-    },
-    "icon": "chat",
-    "tile": 2,
-    "featured": false,
-    "order": 7,
-    "stack": [
-      "Python",
-      "LangGraph",
-      "Streamlit",
-      "Groq",
-      "Tavily"
-    ],
-    "version": "v4.0"
-  },
-  {
-    "slug": "quantforge",
-    "title": "QuantForge",
-    "summary": "Event-driven backtesting engine and dashboard with 16 built-in strategies, walk-forward testing and Monte Carlo.",
-    "category": "Full-stack apps",
-    "status": "Active",
-    "year": 2026,
-    "tags": [
-      "backtesting",
-      "finance"
-    ],
-    "links": {
-      "repository": "https://github.com/Darsh-Nandu/backtesting-engine",
-      "demo": null,
-      "paper": null
-    },
-    "icon": "chart",
-    "tile": 8,
     "featured": false,
     "order": 8,
     "stack": [
       "Python",
-      "Node.js",
-      "Chart.js"
+      "pandas",
+      "polars"
+    ]
+  },
+  {
+    "slug": "ts-auth-jwt",
+    "title": "ts-auth-jwt",
+    "summary": "A login API with sign-up, password reset and roles. Every route decides who may pass.",
+    "category": "Interpretability and tooling",
+    "status": "Active",
+    "year": 2026,
+    "tags": [
+      "jwt",
+      "authentication",
+      "rest api"
+    ],
+    "links": {
+      "repository": "https://github.com/Darsh-Nandu/ts-auth-jwt",
+      "demo": null,
+      "paper": null
+    },
+    "icon": "shield",
+    "tile": 8,
+    "featured": false,
+    "order": 9,
+    "stack": [
+      "TypeScript",
+      "Express",
+      "PostgreSQL"
     ]
   }
 ]

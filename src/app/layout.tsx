@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Pixelify_Sans, Silkscreen } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { buildSearchIndex, getApps, getExperiments, getProfile, getPublications, getPublishedPosts } from "@/lib/content";
+import { buildSearchIndex, getApps, getExperiments, getProfile, getProjects, getPublications, getPublishedPosts } from "@/lib/content";
 import { isHidden } from "@/lib/sections";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   });
   const menus = {
     "/papers": getPublications().slice(0, 4).map((p) => ({ label: p.title.split(":")[0], href: `/papers/${p.key}` })),
+    "/projects": getProjects().map((p) => ({ label: p.title, href: `/projects#${p.slug}` })),
     "/apps": getApps().slice(0, 4).map((a) => ({ label: `${a.name}: ${a.tagline}`, href: `/apps#${a.slug}` })),
     "/experiments": getExperiments().slice(0, 4).map((e) => ({ label: e.title, href: `/experiments/${e.slug}` })),
     "/blog": getPublishedPosts().slice(0, 4).map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),

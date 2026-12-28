@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { DeskLamp } from "@/components/DeskLamp";
 
-/** A painted scene behind a page title: "desk" on Research, "bench" on Apps.
+/** A painted scene behind a page title: "desk" on Research, "bench" on Apps, "shelf" on
+ *  Projects.
  *  Day and night are two paintings that cross-fade, and the lamp switches
  *  between them. Children are placed in art pixels; `--s` in the stylesheet is
  *  the size of one. */
-export function PaintedScene({ scene, children }: { scene: "desk" | "bench"; children: ReactNode }) {
+export function PaintedScene({ scene, children }: { scene: "desk" | "bench" | "shelf"; children: ReactNode }) {
   return (
     <div className="desk" data-scene={scene}>
       <div className="desk-set">

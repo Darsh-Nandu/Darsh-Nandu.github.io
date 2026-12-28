@@ -89,7 +89,7 @@ export function ProjectTile({ project, index }: { project: Project; index: numbe
   return (
     <Link
       ref={host}
-      href={`/projects/${project.slug}`}
+      href={`/projects#${project.slug}`}
       className={`group relative block overflow-hidden p-4 min-h-[13.5rem] text-on-accent transition-transform duration-150 ease-[steps(3)] hover:-translate-y-1 hover:z-10 ${tilt}`}
       style={{ background: color, boxShadow: `0 0 0 1px ${color}, 0 0 0 4px color-mix(in srgb, ${color} 35%, transparent)` }}
     >
@@ -128,7 +128,7 @@ export function ProjectRow({ project }: { project: Project }) {
   const tag = STATUS_STYLE[project.status] ?? "var(--ink-soft)";
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/projects#${project.slug}`}
       className="group flex items-center gap-4 p-3 min-w-0 rounded-lg bg-panel border border-line transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-[color-mix(in_srgb,var(--ink)_45%,transparent)] hover:-translate-y-0.5 hover:shadow-[0_6px_16px_-8px_color-mix(in_srgb,var(--ink)_35%,transparent)]"
     >
       <span

@@ -11,12 +11,6 @@ const CONTENT = path.join(ROOT, "content");
 const PUBLIC = path.join(ROOT, "public");
 const BASE = "https://darsh-nandu.github.io";
 
-function readJson(file) {
-  const full = path.join(CONTENT, file);
-  if (!fs.existsSync(full)) return null;
-  return JSON.parse(fs.readFileSync(full, "utf8"));
-}
-
 function escapeXml(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -35,14 +29,6 @@ function parseFrontmatter(fm) {
   }
   return obj;
 }
-
-// Projects
-const projectsRaw = readJson("projects/index.json") || [];
-const projects = projectsRaw.map((p) => ({
-  slug: p.slug,
-  title: p.title,
-  updated: p.year ? String(p.year) + "-01-01" : new Date().toISOString().slice(0, 10),
-}));
 
 // Publications (BibTeX)
 const bibRaw = fs.existsSync(path.join(CONTENT, "research/publications.bib"))
@@ -78,7 +64,7 @@ const mdSlugs = (dir) => {
 const now = new Date().toISOString();
 
 // Sitemap
-const sitemapEntries = [...staticRoutes, ...projects.map((p) => `/projects/${p.slug}`), ...publications.map((p) => `/papers/${p.key}`), ...posts.map((p) => `/blog/${p.slug}`), ...mdSlugs("ai").map((s) => `/ai/${s}`), ...mdSlugs("experiments").map((s) => `/experiments/${s}`)].filter(shown);
+const sitemapEntries = [...staticRoutes, ...publications.map((p) => `/papers/${p.key}`), ...posts.map((p) => `/blog/${p.slug}`), ...mdSlugs("ai").map((s) => `/ai/${s}`), ...mdSlugs("experiments").map((s) => `/experiments/${s}`)].filter(shown);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries.map((u) => `  <url><loc>${escapeXml(BASE + (u.endsWith("/") ? u : u + "/"))}</loc><lastmod>${now}</lastmod></url>`).join("\n")}

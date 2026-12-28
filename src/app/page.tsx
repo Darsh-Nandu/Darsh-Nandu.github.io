@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { HeroNet } from "@/components/HeroNet";
 import { Knots, TitleRow } from "@/components/home/TitleRow";
-import { ProjectTile } from "@/components/ProjectTile";
 import { CopyButton } from "@/components/Reveal";
 import { Chevron, Sprite } from "@/components/Sprite";
 import { Mosaic, Pastel, UnlearningClients, type Tone } from "@/components/home/Art";
@@ -16,9 +15,7 @@ import { Towers } from "@/components/home/Towers";
 import { RefusalSummary } from "@/components/RefusalFigures";
 import { clean, fmtMonth } from "@/components/Cards";
 import {
-  getFeaturedProjects,
   getProfile,
-  getProjects,
   getPublications,
   getTimeline,
   getTools,
@@ -80,8 +77,6 @@ const TOOL_GROUPS = [
 export default function HomePage() {
   const profile = getProfile();
   const [newest] = getPublications();
-  const projects = getProjects();
-  const featured = [...getFeaturedProjects(), ...projects.filter((p) => !p.featured)].slice(0, 6);
   const timeline = getTimeline();
   const tools = getTools();
 
@@ -185,22 +180,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ---------------- Projects ---------------- */}
-      {SHOW.projects && (
-        <section id="projects" className="border-b border-line">
-          <TitleRow title="Things I have built">
-            <Link href="/projects" className="home-btn">
-              {`All ${projects.length} projects`} <Chevron />
-            </Link>
-          </TitleRow>
-          <div className="frame frame-pad py-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p, i) => (
-              <ProjectTile key={p.slug} project={p} index={i} />
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* ---------------- Journey and toolbox ---------------- */}
       <section id="journey" className="border-b border-line">

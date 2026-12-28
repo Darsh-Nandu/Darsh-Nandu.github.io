@@ -410,7 +410,7 @@ export function buildSearchIndex() {
     summary: p.summary,
     tags: p.tags,
     type: "project" as const,
-    href: `/projects/${p.slug}`,
+    href: `/projects#${p.slug}`,
   }));
   const posts = getPublishedPosts().map((p) => ({
     id: `post:${p.slug}`,

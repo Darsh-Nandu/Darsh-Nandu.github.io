@@ -105,7 +105,7 @@ export function Nav({ searchItems, menus, hidden }: { searchItems: SearchItem[];
     <>
       <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur-sm border-b border-line" onClickCapture={(e) => search && (e.target as Element).closest("a") && closeSearch()}>
         <div className="flex items-stretch h-14">
-          <Link href="/" onClick={jump("/")} className="flex items-center gap-2.5 pl-4 pr-2 md:px-6 shrink-0 group" aria-label="Darsh Nandu, home">
+          <Link href="/" onClick={jump("/")} className="flex items-center gap-2.5 pl-4 pr-2 md:px-6 lg:max-xl:px-4 shrink-0 group" aria-label="Darsh Nandu, home">
             <Sprite name="logo" px={1.5} />
             <span className="text-lg font-medium leading-none tracking-tight group-hover:text-accent-text">Darsh Nandu</span>
           </Link>
@@ -168,7 +168,7 @@ export function Nav({ searchItems, menus, hidden }: { searchItems: SearchItem[];
               else setSearch("open");
             }} className={`${cell} gap-2 hover:bg-tint hover:text-ink ${search === "open" ? "bg-tint text-ink" : "text-ink-soft"}`} aria-label="Search" aria-expanded={search === "open"}>
               <LineIcon name="search" />
-              <span className="hidden sm:inline">Search</span>
+              <span className="hidden sm:inline lg:max-[1080px]:hidden">Search</span>
               <span className="hidden xl:inline">
                 <kbd className="chip">Ctrl K</kbd>
               </span>

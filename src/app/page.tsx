@@ -26,18 +26,6 @@ import {
 import { SHOW } from "@/lib/sections";
 import type { SpriteName } from "@/lib/sprites";
 
-const TICKER: [SpriteName, string][] = [
-  ["cap", "IIT Bhilai"],
-  ["badge", "CODS 2026"],
-  ["languages", "15 Indian languages"],
-  ["shield", "LLM safety"],
-  ["wheel", "Activation steering"],
-  ["eraser", "Machine unlearning"],
-  ["network", "Knowledge graphs"],
-  ["page", "arXiv preprint"],
-  ["medal", "Bronze, IIMOC 2025"],
-];
-
 const RESEARCH: { id: string; label: string; title: string; text: string; icon: SpriteName; tone: Tone; art: React.ReactNode; links: { label: string; href: string }[] }[] = [
   {
     id: "languages",
@@ -109,33 +97,33 @@ export default function HomePage() {
     <>
       {/* ---------------- Hero ---------------- */}
       <section className="hero border-b border-line">
-        <div className="frame overflow-hidden min-h-[40rem] lg:min-h-[min(50rem,max(41rem,calc(100svh-9.5rem)))]">
-          <div aria-hidden className="hidden lg:block absolute left-0 top-0 size-64 rounded-br-full border-b border-r border-line" />
-          <span aria-hidden className="knot hidden lg:block left-0 top-64 -ml-0.5 -mt-0.5" />
-          <span aria-hidden className="knot hidden lg:block left-64 top-0 -ml-0.5" />
+        <div className="hero-stage frame overflow-hidden">
+          <div aria-hidden className="hidden lg:block absolute left-0 top-0 size-[var(--arc)] rounded-br-full border-b border-r border-line" />
+          <span aria-hidden className="knot hidden lg:block left-0 top-[var(--arc)] -ml-0.5 -mt-0.5" />
+          <span aria-hidden className="knot hidden lg:block left-[var(--arc)] top-0 -ml-0.5" />
 
           {/* A kite whose string is tied behind the right-hand blocks */}
           <div aria-hidden className="kite absolute hidden md:block">
-            <Sprite name="kite" px={4} ms={900} />
+            <Sprite name="kite" px="var(--kite)" ms={900} />
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--ink)" strokeOpacity=".4">
               <path d="M0 0C30 30 0 60 100 100" vectorEffect="non-scaling-stroke" />
             </svg>
           </div>
 
           <div aria-hidden className="hidden md:block absolute bottom-0 left-[31%]">
-            <Sprite name="palm" px={3} />
+            <Sprite name="palm" px="var(--palm)" />
           </div>
           <div aria-hidden className="hidden xl:block absolute bottom-0 left-[37%]">
-            <Sprite name="palm" px={2} />
+            <Sprite name="palm" px="calc(var(--palm) - 1px)" />
           </div>
           <div aria-hidden className="drive absolute bottom-0">
-            <Sprite name="auto" px={2} ms={260} />
+            <Sprite name="auto" px="var(--auto)" ms={260} />
           </div>
           <Towers mascot={<Sprite name="elephantIdle" px="calc(var(--u) / 28)" ms={3200} className="absolute bottom-0 left-0" />} />
 
-          <div className="relative flex flex-col items-center px-5 pt-20 pb-56 text-center lg:pt-24 lg:pb-52">
+          <div className="hero-words relative flex flex-col items-center px-5 text-center">
             {newest && (
-              <Link href={`/papers/${newest.key}`} className="group flex items-center gap-3 rounded-[4px] border border-line bg-panel p-1.5 pr-4 text-sm font-medium transition-colors hover:bg-[var(--shade)]">
+              <Link href={`/papers/${newest.key}`} className="group flex items-center gap-3 rounded-[4px] border border-line bg-panel p-1.5 pr-4 text-[length:var(--chip)] font-medium transition-colors hover:bg-[var(--shade)]">
                 <span className="grid size-8 shrink-0 place-items-center rounded-[2px] bg-amber">
                   <Sprite name={/refusal/i.test(newest.title) ? "shield" : "page"} px={1} />
                 </span>
@@ -144,27 +132,13 @@ export default function HomePage() {
               </Link>
             )}
             <Headline name={profile?.name ?? "Darsh Nandu"} />
-            <p className="mt-7 max-w-[36rem] text-pretty text-lg leading-relaxed text-ink-soft">{profile?.bio}</p>
+            <p className="hero-bio mt-7 max-w-[32em] text-pretty leading-relaxed text-ink-soft">{profile?.bio}</p>
             {profile?.links.cv && (
               <a href={profile.links.cv} target="_blank" rel="noopener noreferrer" className="home-btn mt-8">
                 CV <Chevron />
               </a>
             )}
           </div>
-        </div>
-      </section>
-
-      <section aria-label="At a glance" className="border-b border-line overflow-hidden">
-        <div className="marquee">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex">
-              {TICKER.map(([icon, text]) => (
-                <li key={text} className="flex h-24 items-center gap-4 whitespace-nowrap border-r border-line px-8 text-lg font-medium tracking-tight">
-                  <Sprite name={icon} px={2} /> {text}
-                </li>
-              ))}
-            </ul>
-          ))}
         </div>
       </section>
 

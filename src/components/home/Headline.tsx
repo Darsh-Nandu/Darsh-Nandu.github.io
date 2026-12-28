@@ -34,7 +34,7 @@ export function Headline({ name }: { name: string }) {
 
   return (
     <h1
-      className="mt-8 w-full max-w-[56rem] font-medium text-[clamp(min(2.5rem,10.4vw),5.6vw,4.9rem)] leading-[1.06] tracking-[-0.035em]"
+      className="hero-title mt-8 w-full max-w-[11.5em] font-medium leading-[1.06] tracking-[-0.035em]"
       onPointerEnter={() => (paused.current = true)}
       onPointerLeave={() => (paused.current = false)}
     >
@@ -65,7 +65,7 @@ export function Headline({ name }: { name: string }) {
                     name={s.art}
                     px="var(--hp)"
                     {...(s.art === "bubble" ? { frames: "bub" } : { ms: PLAY })}
-                    className="[--hp:2px] md:[--hp:3px] xl:[--hp:4px]"
+                    className="[--hp:2px] md:[--hp:3px] xl:[--hp:var(--pic)]"
                   />
                 </span>
                 <Letters text={s.after} start={640} />

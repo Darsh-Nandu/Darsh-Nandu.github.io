@@ -387,21 +387,6 @@ html:not(.js) .reveal {
   animation: blink 1s steps(1) infinite;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-
 @keyframes bob {
   50% {
     transform: translateY(-6px);
@@ -954,17 +939,101 @@ html:not(.js) .reveal {
 }
 
 /* ---------- Hero ---------- */
+/* The hero fills the screen under the menu bar. Blocks and pixel art grow in
+   whole steps, so their pixels stay square; the words grow with the height. */
 .hero {
-  --u: 56px;
+  --tall: calc(100svh - 58px); /* menu bar and the two lines */
+  --u: 56px; /* one block */
+  --kite: 4px; /* the size of one pixel in each drawing */
+  --pic: 4px; /* the picture in the headline: taller than this and it pushes the lines apart */
+  --palm: 3px;
+  --auto: 2px;
+  --arc: 16rem;
+  --chip: 0.875rem;
+}
+.hero-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: max(38rem, var(--tall));
+}
+/* The spare height goes above and below the words, a third and two thirds. */
+.hero-words {
+  flex: 1;
+  padding-block: 4rem 12.5rem;
+}
+.hero-words::before {
+  content: "";
+  flex: 1;
+}
+.hero-words::after {
+  content: "";
+  flex: 2;
+}
+.hero-title {
+  font-size: clamp(min(2.5rem, 10.4vw), 5.6vw, 4.9rem);
+}
+.hero-bio {
+  font-size: 1.125rem;
+}
+/* Room for the kite's string beside the text */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-bio {
+    max-width: 28em;
+  }
+}
+@media (min-width: 768px) and (min-height: 1000px) {
+  .hero {
+    --u: 84px;
+    --palm: 4px;
+    --auto: 3px;
+  }
 }
 @media (min-width: 1024px) {
   .hero {
     --u: 84px;
   }
+  .hero-stage {
+    min-height: max(34rem, var(--tall));
+  }
+  .hero-words {
+    padding-block: 3rem 9rem;
+  }
+  .hero-title {
+    font-size: min(5.6vw, max(min(4.9rem, var(--tall) * 0.108), min(5.55rem, var(--tall) * 0.098)));
+  }
+  .hero-bio {
+    font-size: clamp(1.125rem, var(--tall) * 0.0225, 1.3rem);
+  }
 }
 @media (min-width: 1360px) {
   .hero {
     --u: 112px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hero {
+    --pic: 3px;
+  }
+  .hero-words {
+    padding-block: 1.25rem 7rem;
+  }
+}
+@media (min-width: 1360px) and (min-height: 880px) {
+  .hero {
+    --u: 140px;
+    --kite: 5px;
+    --palm: 4px;
+    --auto: 3px;
+    --arc: 18rem;
+    --chip: 1rem;
+  }
+}
+@media (min-width: 1360px) and (min-height: 1160px) {
+  .hero {
+    --u: 168px;
+    --kite: 6px;
+    --palm: 5px;
+    --arc: 21rem;
   }
 }
 .tower {
@@ -989,7 +1058,7 @@ html:not(.js) .reveal {
     left: 0;
   }
   to {
-    left: calc(100% - 60px);
+    left: calc(100% - 30 * var(--auto));
   }
 }
 .drive {
@@ -1014,10 +1083,10 @@ html:not(.js) .reveal {
 /* The string runs from the kite's tail to the corner it swings around. */
 .kite > svg:last-child {
   position: absolute;
-  left: 42px;
-  top: 118px;
-  width: calc(100% - 42px);
-  height: calc(100% - 118px);
+  left: calc(10.5 * var(--kite));
+  top: calc(29.5 * var(--kite));
+  width: calc(100% - 10.5 * var(--kite));
+  height: calc(100% - 29.5 * var(--kite));
 }
 
 /* Small squares where two hairlines meet */

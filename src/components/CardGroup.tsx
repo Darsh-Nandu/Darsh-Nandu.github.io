@@ -28,21 +28,12 @@ export function CardGroup({ title, children }: { title: string; children: ReactN
   );
 }
 
-/** One card. With an `aside` it is two places wide, with two cells of words under its picture. A `row` card has the whole
- *  row: its picture on the left, and the words in the space of two cards. */
-export function Card({ id, picture, aside, row, children }: { id?: string; picture: ReactNode; aside?: ReactNode; row?: boolean; children: ReactNode }) {
-  const words = "flex min-w-0 flex-col px-5 pb-5 pt-4";
+/** One card. A `row` card has the whole row: its picture on the left, and the words in the space of two cards. */
+export function Card({ id, picture, row, children }: { id?: string; picture: ReactNode; row?: boolean; children: ReactNode }) {
   return (
-    <article id={id} className="pj-card -scroll-mt-6" data-wide={!!aside || undefined} data-row={row || undefined}>
+    <article id={id} className="pj-card -scroll-mt-6" data-row={row || undefined}>
       {picture}
-      {aside ? (
-        <div className="grid min-w-0 md:grid-cols-2">
-          <div className={words}>{children}</div>
-          <div className={`${words} border-line max-md:border-t md:border-l`}>{aside}</div>
-        </div>
-      ) : (
-        <div className={row ? "flex min-w-0 flex-col items-start px-5 py-7 md:p-8 xl:col-span-2 xl:px-12 xl:py-10" : words}>{children}</div>
-      )}
+      <div className={row ? "flex min-w-0 flex-col items-start px-5 py-7 md:p-8 xl:col-span-2 xl:px-12 xl:py-10" : "flex min-w-0 flex-col px-5 pb-5 pt-4"}>{children}</div>
     </article>
   );
 }

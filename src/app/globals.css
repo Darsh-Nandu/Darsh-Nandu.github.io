@@ -1485,152 +1485,6 @@ html:not(.js) .roll > span {
     right: 2.25rem;
   }
 }
-/* ---------- Experiments page ---------- */
-/* The scene that stands beside the text: the lab. It is 160
-   units wide. On small screens it stands under the text; from
-   1024px it stands beside it, and the header is as tall as the scene needs. */
-.side-hero .scene {
-  width: calc(var(--s) * 160);
-}
-.side-hero {
-  --s: min(2px, calc((100vw - 1rem) / 160));
-  padding-bottom: calc(var(--s) * 134);
-}
-@media (min-width: 768px) {
-  .side-hero {
-    --s: 3px;
-  }
-}
-@media (min-width: 1024px) {
-  .side-hero {
-    min-height: calc(var(--s) * 140);
-    padding-bottom: 3.5rem;
-  }
-}
-@media (min-width: 1400px) {
-  .side-hero {
-    --s: 4px;
-  }
-}
-@keyframes lab-drop {
-  0%,
-  20% {
-    opacity: 0;
-    transform: none;
-  }
-  30%,
-  60% {
-    opacity: 1;
-    transform: none;
-  }
-  95% {
-    opacity: 1;
-    transform: translateY(calc(var(--s) * 9));
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(calc(var(--s) * 9));
-  }
-}
-.lab-drop {
-  width: calc(var(--s) * 2);
-  height: calc(var(--s) * 4);
-  background: #dc6cb4;
-  animation: lab-drop 2s ease-in infinite;
-}
-@keyframes orb {
-  0% {
-    transform: none;
-  }
-  10% {
-    transform: translate(calc(var(--s) * var(--dx) * 0.45), calc(var(--s) * var(--dy) * 0.1));
-  }
-  26% {
-    transform: translate(calc(var(--s) * var(--dx)), calc(var(--s) * var(--dy) * 0.94));
-  }
-  40%,
-  100% {
-    transform: translate(calc(var(--s) * var(--dx)), calc(var(--s) * var(--dy)));
-  }
-}
-@keyframes orb-ball {
-  0% {
-    opacity: 0;
-    transform: scale(0.1);
-  }
-  1.5% {
-    opacity: 1;
-  }
-  10% {
-    transform: scale(1);
-  }
-  39.7% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  40%,
-  100% {
-    opacity: 0;
-    transform: scale(1.05);
-  }
-}
-@keyframes orb-pop {
-  0%,
-  39.7% {
-    opacity: 0;
-  }
-  40%,
-  41.6% {
-    opacity: 1;
-  }
-  42%,
-  100% {
-    opacity: 0;
-  }
-}
-.orb {
-  animation: orb 16s linear var(--wait) infinite;
-}
-.orb-ball {
-  display: grid;
-  place-items: center;
-  width: calc(var(--s) * 38);
-  height: calc(var(--s) * 38);
-  opacity: 0;
-  transform-origin: 50% 90%;
-  animation: orb-ball 16s ease-out var(--wait) infinite;
-}
-.orb-fill {
-  position: absolute;
-  inset: 0;
-  opacity: 0.45;
-}
-[data-theme="dark"] .orb-fill {
-  opacity: 0.16;
-}
-.orb-pop {
-  opacity: 0;
-  animation: orb-pop 16s linear var(--wait) infinite;
-}
-/* Without motion: two bubbles hang above the bench, nothing drips. */
-@media (prefers-reduced-motion: reduce) {
-  .lab-drop,
-  .orb,
-  .orb-ball,
-  .orb-pop {
-    animation: none;
-  }
-  .lab-drop {
-    display: none;
-  }
-  .orb {
-    transform: translate(calc(var(--s) * var(--dx)), calc(var(--s) * var(--dy)));
-  }
-  .orb:nth-of-type(7) .orb-ball,
-  .orb:nth-of-type(8) .orb-ball {
-    opacity: 1;
-  }
-}
 /* ---------- Day to night ---------- */
 /* The browser holds a picture of the old page above the new one, and theme.ts
    turns them over square by square. Between the two the ground below shows: a
@@ -2190,6 +2044,115 @@ html:not(.js) .roll > span {
   }
 }
 /* Four frames of the graphics card's fans, side by side. */
+/* The marble machine on the Experiments page */
+[data-scene="marbles"] .desk-art.desk-day {
+  background-image: url("/art/marbles-day.webp");
+}
+[data-scene="marbles"] .desk-art.desk-night {
+  background-image: url("/art/marbles-night.webp");
+}
+.desk[data-scene="marbles"] {
+  background: #e8f8ea;
+}
+[data-theme="dark"] .desk[data-scene="marbles"] {
+  background: #25255e;
+}
+@media (max-width: 1023px) {
+  .desk[data-scene="marbles"] {
+    --left: calc(50% - var(--s) * 728);
+  }
+}
+[data-scene="marbles"] .desk-lamp {
+  bottom: calc(var(--s) * 150);
+  left: calc(var(--s) * 809);
+  width: calc(var(--s) * 24);
+  height: calc(var(--s) * 28);
+}
+.marbles-balls,
+.marbles-front,
+.marbles-gears,
+.marbles-count,
+.marbles-tap {
+  position: absolute;
+  bottom: 0;
+}
+.marbles-balls {
+  max-width: none;
+  pointer-events: none;
+}
+[data-theme="dark"] .marbles-balls {
+  filter: brightness(0.88);
+}
+/* The glass, the rings and the funnels, which the marbles go behind */
+.marbles-front {
+  bottom: calc(var(--s) * 44);
+  left: calc(var(--s) * 616);
+  width: calc(var(--s) * 176);
+  height: calc(var(--s) * 132);
+  pointer-events: none;
+}
+.marbles-front > span {
+  background-size: 100% 100%;
+}
+.marbles-front > .desk-day {
+  background-image: url("/art/marbles-front-day.webp");
+}
+.marbles-front > .desk-night {
+  background-image: url("/art/marbles-front-night.webp");
+}
+.marbles-gears {
+  bottom: calc(var(--s) * 112);
+  left: calc(var(--s) * 639);
+  width: calc(var(--s) * 54);
+  height: calc(var(--s) * 46);
+}
+.marbles-gears > span {
+  background-size: 800% 100%;
+}
+.marbles-gears > .desk-day {
+  background-image: url("/art/marbles-gears-day.webp");
+}
+.marbles-gears > .desk-night {
+  background-image: url("/art/marbles-gears-night.webp");
+}
+.marbles-count {
+  bottom: calc(var(--s) * 102.5);
+  left: calc(var(--s) * 651);
+  width: calc(var(--s) * 28);
+  color: #ffb520;
+  font-family: var(--font-pixel);
+  font-size: calc(var(--s) * 8);
+  line-height: calc(var(--s) * 8);
+  text-align: center;
+}
+.marbles-tap {
+  bottom: calc(var(--s) * 5);
+  left: calc(var(--s) * 708);
+  width: calc(var(--s) * 130);
+  height: calc(var(--s) * 144);
+  cursor: pointer;
+}
+.marbles-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--orange);
+  transition: background-color 120ms;
+}
+.home-btn:hover > .marbles-dot {
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marbles-gears > span {
+    animation: marbles-gears 1.6s steps(8) infinite;
+  }
+}
+@keyframes marbles-gears {
+  to {
+    background-position-x: 114.2857%;
+  }
+}
+
 .bench-fans {
   position: absolute;
   bottom: calc(var(--s) * 23);
@@ -2397,9 +2360,15 @@ html:not(.js) .roll > span {
 @media (min-width: 1024px) {
   .app-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 37.5rem;
   }
   .app-show {
     border-left: 1px solid var(--line);
+  }
+}
+@media (min-width: 1280px) {
+  .app-card {
+    min-height: 30.5rem;
   }
 }
 .app-facts {
@@ -4218,8 +4187,53 @@ button.lab-row[aria-pressed="true"] {
   padding: calc(var(--s) * 5) calc(var(--s) * 8);
   font-size: calc(var(--s) * 8);
 }
-.room-keys .pj-key:not([aria-pressed="true"]) {
-  background: var(--tint);
+.exp-card {
+  display: grid;
+  grid-column: 1 / -1;
+  min-width: 0;
+  background: var(--paper);
+}
+.exp-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.exp-words .app-facts > div {
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .exp-words {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding: 1.75rem;
+  }
+  .exp-words .app-facts {
+    margin-top: 0.4rem;
+  }
+}
+/* The room has the place of two cards, and the words the third. */
+@media (min-width: 1280px) {
+  .exp-card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .exp-words {
+    display: flex;
+    gap: 0;
+    padding: 1.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .exp-words .app-facts {
+    margin-top: 1.1rem;
+  }
+}
+@media (min-width: 1366px) {
+  .exp-words {
+    padding-inline: 1.75rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .room-layer,

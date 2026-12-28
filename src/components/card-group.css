@@ -62,11 +62,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (min-width: 768px) {
-  .pj-card[data-wide] {
-    grid-column: span 2;
-  }
-}
 /* A card in a row of its own */
 .pj-card[data-row] {
   grid-row: auto;
@@ -191,55 +186,83 @@
   font-size: 19px;
 }
 
-/* What was done, step by step */
-.card-steps {
-  display: grid;
-  gap: 0.45rem;
-  margin-top: 0.5rem;
-  counter-reset: step;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-.card-steps > li {
-  display: grid;
-  grid-template-columns: 1.1rem minmax(0, 1fr);
-  counter-increment: step;
-}
-.card-steps > li::before {
-  content: counter(step);
-  color: var(--ink);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- The window that is still being built ---------- */
+/* ---------- An app that is not built yet ---------- */
+[data-c="soft"] { --c: color-mix(in srgb, var(--c-ink) 38%, transparent); }
+[data-c="side"] { --c: color-mix(in srgb, var(--c-indigo) 17%, transparent); }
+[data-c="pink"] { --c: var(--sheet-pink); }
+[data-c="sky"] { --c: var(--sheet-sky); }
+[data-c="peach"] { --c: var(--sheet-peach); }
+[data-c="mint"] { --c: var(--sheet-mint); }
 .blueprint {
+  --c-off: rgb(17 16 43 / 0.045);
   display: block;
   width: 100%;
-  max-width: 17rem;
-  height: auto;
-  margin-inline: auto;
+  height: 100%;
+  background: #fbfbfe;
+}
+[data-theme="dark"] .blueprint {
+  --c-off: rgb(255 255 255 / 0.05);
+  background: #12151d;
 }
 .blueprint-new {
-  animation: blueprint 8s linear infinite;
+  animation: blueprint 12s linear infinite;
 }
 @keyframes blueprint {
   0%,
-  58% {
+  74% {
     opacity: 1;
   }
-  60%,
-  98% {
+  75%,
+  99% {
     opacity: 0;
   }
   100% {
     opacity: 1;
   }
 }
+.soon-icon > rect {
+  fill: var(--c-indigo);
+}
+.soon-icon > rect + rect {
+  fill: var(--paper);
+  animation: soon 2.4s steps(1) infinite;
+}
+@keyframes soon {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Squares of 9 with gaps of 2 */
+.app-blank {
+  position: relative;
+  display: block;
+  width: calc(var(--w) * 11px - 2px);
+  max-width: 100%;
+  height: 9px;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--c-off) 0 9px, transparent 9px 11px);
+}
+.app-blank::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9px;
+  background: var(--orange);
+  animation: blank calc(var(--w) * 0.16s) steps(var(--w)) infinite;
+}
+@keyframes blank {
+  to {
+    transform: translateX(calc(var(--w) * 11px));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .blueprint-new {
+  .blueprint-new,
+  .soon-icon > rect,
+  .app-blank::after {
     animation: none;
   }
 }

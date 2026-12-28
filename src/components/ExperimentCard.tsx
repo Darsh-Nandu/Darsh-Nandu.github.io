@@ -1,6 +1,5 @@
-import Link from "next/link";
+import { Card, CardFoot, CardLink, CardText, CardTitle, Dotted, Panel } from "@/components/CardGroup";
 import { Sprite } from "@/components/Sprite";
-import { Ripple } from "@/components/home/Motion";
 import { experimentLook } from "@/lib/experiment-art";
 import type { Experiment } from "@/lib/schemas";
 
@@ -24,44 +23,34 @@ export function StatusTag({ status }: { status: Experiment["status"] }) {
   );
 }
 
-/* A solid coloured card with the experiment's own moving picture. The title's link covers the card; "Try it" and
-   "Code" sit above it. */
+const KIND = { experiment: "Experiment", toy: "Toy", idea: "Idea" };
+const cardFacts = (e: Experiment) => [KIND[e.kind], STATUS[e.status].label, fmtMonth(e.date)];
+
+/** One experiment, toy or idea: its moving picture on top, the words below. */
 export function ExperimentCard({ exp }: { exp: Experiment }) {
-  const look = experimentLook(exp.slug);
-  const links = [exp.demo && { label: "Try it", href: exp.demo }, exp.repo && { label: "Code", href: exp.repo }].filter(Boolean) as { label: string; href: string }[];
+  const { icon, ground } = experimentLook(exp.slug);
   return (
-    <li data-kind={exp.kind} className="group relative overflow-hidden text-card-ink" style={{ background: `var(--card-${look.card})` }}>
-      <Ripple strength={0.75} />
-      <article className="relative flex h-full min-h-[23rem] flex-col p-6 md:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <span className="grid h-28 place-items-center transition-transform duration-300 ease-out group-hover:-translate-y-1.5">
-            <Sprite name={look.icon} px={4} ms={3200} />
+    <Card
+      id={exp.slug}
+      picture={
+        <Panel ground={ground} seed={exp.slug.length}>
+          <span className="mx-auto grid w-fit place-items-center">
+            <Sprite name={icon} px={6} ms={3200} />
           </span>
-          <span className="text-sm first-letter:uppercase">{exp.kind}</span>
-        </div>
-        <h3 className="mt-7 text-[1.35rem] font-medium leading-snug tracking-tight text-balance">
-          <Link href={`/experiments/${exp.slug}`} className="after:absolute after:inset-0">
-            {exp.title}
-          </Link>
-        </h3>
-        <p className="mt-2.5 max-w-[26rem] text-[0.95rem] leading-relaxed text-pretty">{exp.summary}</p>
-        <div className="mt-auto flex items-center justify-between gap-4 pt-6 text-sm font-medium">
-          <span className="flex items-center gap-2">
-            <span aria-hidden className={`size-2 bg-current ${exp.status === "tinkering" ? "tile" : ""}`} />
-            {STATUS[exp.status].label}
-          </span>
-          <span className="relative z-10 flex gap-4">
-            {links.map((l) => {
-              const [El, extra] = l.href.startsWith("/") ? [Link, {}] : (["a", { target: "_blank", rel: "noopener noreferrer" }] as const);
-              return (
-                <El key={l.label} href={l.href} {...extra} aria-label={`${l.label}: ${exp.title}`} className="underline decoration-1 underline-offset-4 hover:decoration-2">
-                  {l.label}
-                </El>
-              );
-            })}
-          </span>
-        </div>
-      </article>
-    </li>
+        </Panel>
+      }
+    >
+      <p className="mb-2 text-sm text-ink-soft">
+        <Dotted items={cardFacts(exp)} />
+      </p>
+      <CardTitle href={`/experiments/${exp.slug}`}>{exp.title}</CardTitle>
+      <CardText>{exp.summary}</CardText>
+      <CardFoot>
+        <p className="flex gap-4 font-medium">
+          {exp.demo && <CardLink href={exp.demo}>Try it</CardLink>}
+          {exp.repo && <CardLink href={exp.repo}>Code</CardLink>}
+        </p>
+      </CardFoot>
+    </Card>
   );
 }

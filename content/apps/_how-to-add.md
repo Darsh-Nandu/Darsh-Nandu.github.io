@@ -10,4 +10,7 @@ underscore are skipped.
    (about 1440 px wide). If the app has only one look, use the same file twice.
 3. `terminal` is optional. Paste a real run, one line per entry. `~` at the
    start of a line makes it grey.
-4. `facts` are up to four short things to know, shown in the strip below.
+4. `facts` are up to four short things to know, each a name and a line.
+
+An app that is not ready goes under "Coming Soon": give it `order`, `name`,
+`tagline`, `summary`, `ground` and `soon: true`, and nothing else is needed.

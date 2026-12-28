@@ -57,39 +57,35 @@ export function RefusalHero() {
   );
 }
 
-/** The same chart for the Research page: English against the average Indian language, model by model. */
-export const RefusalPreview = () => (
-  <div className="rp-towns">
-    {MODELS.map((m, i) => (
-      <div key={m}>
-        <Piles
-          label={m}
-          step={8}
-          gap={6}
-          items={[
-            { name: "English", n: ENGLISH[i] * 100, kind: "peer" },
-            { name: "Indian languages", n: MEANS[i] * 100, kind: "anon" },
-          ]}
-        />
-      </div>
-    ))}
-  </div>
-);
-export const RefusalPreviewNote = () => (
-  <>
-    <span className="rp-town-names">
-      {SHORT.map((m) => (
-        <span key={m}>{m}</span>
+/** The same chart on the Research page: English against the average Indian language, model by model. */
+export const RefusalPicture = () => (
+  <div className="pp">
+    <div className="grid grid-cols-4 items-end gap-x-3.5">
+      {MODELS.map((m, i) => (
+        <div key={m} className="flex flex-col">
+          <Piles
+            label={m}
+            step={8}
+            gap={6}
+            items={[
+              { name: "English", n: ENGLISH[i] * 100, kind: "peer" },
+              { name: "15 Indian languages", n: MEANS[i] * 100, kind: "anon" },
+            ]}
+          />
+          <p className="mt-2 text-center text-[0.8125rem] font-medium">{SHORT[i]}</p>
+        </div>
       ))}
-    </span>
-    <b>Harmful requests refused, out of 100</b>
-    <span className="flex items-center gap-2">
-      <i className="pp-dot" data-kind="peer" /> English
-    </span>
-    <span className="flex items-center gap-2">
-      <i className="pp-dot" data-kind="anon" /> 15 Indian languages
-    </span>
-  </>
+    </div>
+    <p className="pj-say mt-5">Harmful requests refused, out of 100</p>
+    <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem]">
+      <span className="flex items-center gap-2">
+        <i className="pp-dot !mb-0" data-kind="peer" /> English
+      </span>
+      <span className="flex items-center gap-2">
+        <i className="pp-dot !mb-0" data-kind="anon" /> Average of 15 Indian languages
+      </span>
+    </p>
+  </div>
 );
 
 export function RefusalPaper() {

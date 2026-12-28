@@ -6,7 +6,7 @@ import { clean } from "@/components/Cards";
 import { Band } from "@/components/Figure";
 import { Markdown } from "@/components/Markdown";
 import { Clouds, paperLook } from "@/components/PaperArt";
-import { Authors, KeyNumbers } from "@/components/PaperRow";
+import { Authors, KeyNumbers } from "@/components/PaperParts";
 import { CopyButton } from "@/components/Reveal";
 import { SkyBlocks } from "@/components/SkyScene";
 import { Chevron } from "@/components/Sprite";

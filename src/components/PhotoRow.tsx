@@ -20,17 +20,17 @@ function overThumb(img: HTMLElement, thumb: HTMLElement) {
   return `translate(${x}px, ${y}px) scale(${a.width / b.width})`;
 }
 
-/* Photos in a post: one or two per row. A click grows the photo out of its
-   place to the middle of the screen. The modal <dialog> makes the rest of the
-   page inert; scrolling and the site's own shortcuts are held until it closes. */
-export function PhotoRow({ photos }: { photos: Photo[] }) {
+/* A picture that grows out of its place to the middle of the screen. The modal
+   <dialog> makes the rest of the page inert; scrolling and the site's own
+   shortcuts are held until it closes. */
+export function usePhoto(first: Photo) {
   const dialog = useRef<HTMLDialogElement>(null);
   const image = useRef<HTMLImageElement>(null);
   const extras = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLElement | null>(null);
   const busy = useRef(false);
   const unlock = useRef<(() => void) | null>(null);
-  const [shown, setShown] = useState<Photo>(photos[0]);
+  const [shown, setShown] = useState<Photo>(first);
 
   useEffect(() => () => unlock.current?.(), []);
 
@@ -96,6 +96,35 @@ export function PhotoRow({ photos }: { photos: Photo[] }) {
     busy.current = false;
   }
 
+  const viewer = (
+    <dialog
+      ref={dialog}
+      aria-label={shown.alt}
+      onClick={hide}
+      onCancel={(e) => {
+        e.preventDefault();
+        hide();
+      }}
+      onClose={() => unlock.current?.()}
+      className="m-0 h-dvh max-h-none w-screen max-w-none cursor-zoom-out flex-col items-center justify-center overflow-hidden p-0 open:flex backdrop:bg-transparent"
+      style={{ backgroundColor: DARK }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={image} src={shown.src} alt={shown.alt} className="block h-auto w-auto max-h-[80dvh] max-w-[92vw]" />
+      <div ref={extras} className="mt-4 flex flex-col items-center gap-2 px-4 text-center text-sm text-white/80">
+        <p>{shown.alt}</p>
+        <button type="button" className="cursor-pointer px-3 py-1 font-medium text-white underline underline-offset-4">
+          Close
+        </button>
+      </div>
+    </dialog>
+  );
+  return { show, viewer };
+}
+
+/** Photos in a post: one or two per row. A click enlarges one. */
+export function PhotoRow({ photos }: { photos: Photo[] }) {
+  const { show, viewer } = usePhoto(photos[0]);
   return (
     <div className="photo-row">
       <div className={photos.length > 1 ? "grid items-start gap-8 sm:grid-cols-2" : ""}>
@@ -114,27 +143,7 @@ export function PhotoRow({ photos }: { photos: Photo[] }) {
           </figure>
         ))}
       </div>
-      <dialog
-        ref={dialog}
-        aria-label={shown.alt}
-        onClick={hide}
-        onCancel={(e) => {
-          e.preventDefault();
-          hide();
-        }}
-        onClose={() => unlock.current?.()}
-        className="m-0 h-dvh max-h-none w-screen max-w-none cursor-zoom-out flex-col items-center justify-center overflow-hidden p-0 open:flex backdrop:bg-transparent"
-        style={{ backgroundColor: DARK }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={image} src={shown.src} alt={shown.alt} className="block h-auto w-auto max-h-[80dvh] max-w-[92vw]" />
-        <div ref={extras} className="mt-4 flex flex-col items-center gap-2 px-4 text-center text-sm text-white/80">
-          <p>{shown.alt}</p>
-          <button type="button" className="cursor-pointer px-3 py-1 font-medium text-white underline underline-offset-4">
-            Close
-          </button>
-        </div>
-      </dialog>
+      {viewer}
     </div>
   );
 }

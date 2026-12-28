@@ -1,32 +1,72 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExperimentCard } from "@/components/ExperimentCard";
-import { KindFilter } from "@/components/KindFilter";
+import { Card, CardFoot, CardGroup, CardLink, CardText, CardTitle, Panel } from "@/components/CardGroup";
+import { ExperimentCard, fmtMonth } from "@/components/ExperimentCard";
 import { LabScene } from "@/components/LabScene";
 import { SkyScene } from "@/components/SkyScene";
 import { Chevron } from "@/components/Sprite";
 import { RoomCard } from "@/components/peer/RoomCard";
+import { Piles } from "@/components/research/Charts";
 import { getExperiments } from "@/lib/content";
+import { MODELS, SIZES, whole } from "@/lib/peer-pressure";
+import type { Experiment } from "@/lib/schemas";
 
 export const metadata: Metadata = { title: "Experiments", description: "Questions about AI that I test for myself, with the results to look through." };
 
-const KINDS = [
-  { kind: "toy", label: "Toys" },
-  { kind: "experiment", label: "Experiments" },
-  { kind: "idea", label: "Ideas" },
-];
+/** What the main chart of the peer pressure page shows for eight messages, without the intervals. */
+const EIGHT = SIZES.map((m) => ({
+  name: m,
+  items: [
+    { name: "Eight peers", n: whole(MODELS[m].main["peers-8"].all.rate), kind: "peer" as const },
+    { name: "Nobody named", n: whole(MODELS[m].main["text-8"].all.rate), kind: "anon" as const },
+  ],
+}));
+
+function PeerPressure({ exp }: { exp: Experiment }) {
+  return (
+    <>
+      <RoomCard exp={exp} facts={["Experiment", fmtMonth(exp.date)]} />
+      <Card
+        picture={
+          <Panel ground="lilac" seed={5}>
+            <div className="pp-marks">
+              <div className="grid grid-cols-3 items-end gap-x-5">
+                {EIGHT.map((m) => (
+                  <div key={m.name} className="flex flex-col">
+                    <Piles label={`Ministral ${m.name}`} wide={4} step={11} gap={14} items={m.items} />
+                    <p className="mt-2 text-center text-[0.8125rem] font-medium">Ministral {m.name}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="pj-say mt-5">Correct answers dropped, out of 100</p>
+              <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem]">
+                {EIGHT[0].items.map((i) => (
+                  <span key={i.name} className="flex items-center gap-2">
+                    <i className="pp-dot !mb-0" data-kind={i.kind} /> {i.name}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </Panel>
+        }
+      >
+        <p className="mb-2 text-sm text-ink-soft">With eight wrong answers</p>
+        <CardTitle href={`/experiments/${exp.slug}#result`}>What happened</CardTitle>
+        <CardText>
+          Eight peers made the models drop 36%, 4% and 11% of their correct answers, from the smallest model to the largest. The same wrong answers with no name on them did it for 62%, 38% and 31%.
+        </CardText>
+        <CardFoot>
+          <p className="font-medium">
+            <CardLink href={`/experiments/${exp.slug}#result`}>See the charts</CardLink>
+          </p>
+        </CardFoot>
+      </Card>
+    </>
+  );
+}
 
 export default function ExperimentsPage() {
   const all = getExperiments();
-  const kinds = KINDS.map((k) => ({ ...k, count: all.filter((e) => e.kind === k.kind).length })).filter((k) => k.count > 0);
-
-  const cards = (
-    // auto-fit: when a filter leaves fewer cards, they share the whole row
-    <ul className="frame grid sm:grid-cols-2 xl:[grid-template-columns:repeat(auto-fit,minmax(22rem,1fr))]">
-      {all.map((e) => (e.slug === "peer-pressure-test" ? <RoomCard key={e.slug} exp={e} /> : <ExperimentCard key={e.slug} exp={e} />))}
-    </ul>
-  );
-
   return (
     <>
       {/* ---------------- Header ---------------- */}
@@ -49,16 +89,7 @@ export default function ExperimentsPage() {
         </div>
       </header>
 
-      {/* ---------------- Everything ---------------- */}
-      {all.length > 1 ? (
-        <KindFilter title="On the bench" total={all.length} kinds={kinds}>
-          {cards}
-        </KindFilter>
-      ) : (
-        <section id="bench" className="scroll-mt-14 border-b border-line">
-          {cards}
-        </section>
-      )}
+      <CardGroup title="Experiments">{all.map((e) => (e.slug === "peer-pressure-test" ? <PeerPressure key={e.slug} exp={e} /> : <ExperimentCard key={e.slug} exp={e} />))}</CardGroup>
     </>
   );
 }

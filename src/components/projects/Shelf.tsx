@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { PaintedScene } from "@/components/PaintedScene";
-import { ShelfObject } from "@/components/projects/Panel";
+import { ShelfObject } from "@/components/projects/ShelfObject";
 
 /** Left and bottom of each object in the painting, in art pixels (from Portfolio-saved/projects-shelf/export.py). */
 const AT = [[606, 133], [672, 135], [737, 133], [605, 85], [671, 88], [738, 85], [606, 42], [672, 42], [739, 43]];

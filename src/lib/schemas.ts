@@ -115,18 +115,19 @@ export const appSchema = z.object({
   slug: slugRule,
   order: z.number().int().default(0),
   name: z.string().min(1).max(40),
+  soon: z.boolean().default(false),
   tagline: z.string().min(1).max(80),
   summary: z.string().min(1).max(400),
   about: z.array(z.string()).default([]),
-  tone: z.enum(["orange", "blue", "green", "amber", "indigo", "pink"]),
-  code: z.string().url(),
+  ground: z.enum(["coral", "sky", "lilac", "peach", "pink", "mint", "gold"]),
+  code: z.string().url().optional(),
   site: z.string().url().optional(),
   install: z.string().optional(),
   terminal: z.object({ label: z.string(), note: z.string(), command: z.string(), lines: z.array(z.string()) }).optional(),
   shots: z
     .array(z.object({ label: z.string(), note: z.string(), light: appImage, dark: appImage, width: z.number().int(), height: z.number().int() }))
     .default([]),
-  facts: z.array(z.object({ value: z.string(), label: z.string() })).max(4).default([]),
+  facts: z.array(z.object({ name: z.string(), text: z.string() })).max(4).default([]),
 });
 
 export const linkSchema = z.object({ label: z.string(), href: z.string().url() });

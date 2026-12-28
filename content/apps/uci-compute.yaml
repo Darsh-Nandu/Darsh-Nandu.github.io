@@ -6,7 +6,7 @@ summary: >-
   the service with the most free time to spare, uploads your files, streams the
   log, brings the results back and cleans up. If one service says no, it tries the next.
 about: [Open source, Python, "Linux, macOS and WSL"]
-tone: amber
+ground: gold
 code: https://github.com/Darsh-Nandu/uci-compute
 install: uv tool install git+https://github.com/Darsh-Nandu/uci-compute
 terminal:
@@ -48,11 +48,11 @@ shots:
     width: 1440
     height: 968
 facts:
-  - value: 1 command
-    label: for Kaggle, Colab, Modal and your own servers
-  - value: 30 hours
-    label: of free Kaggle GPU time a week, with what is left read live
-  - value: $30
-    label: of free Modal credit a month, and it refuses jobs that could go over
-  - value: 4 ways in
-    label: command line, dashboard, HTTP API, and a server for AI assistants
+  - name: Works with
+    text: Kaggle, Colab, Modal and your own servers
+  - name: Kaggle
+    text: 30 hours of free GPU time a week, with what is left read live
+  - name: Modal
+    text: $30 of free credit a month, and it refuses jobs that could go over
+  - name: Use it from
+    text: The command line, a dashboard, an HTTP API, or a server for AI assistants

@@ -448,7 +448,7 @@ export function buildSearchIndex() {
     id: `app:${a.slug}`,
     title: `${a.name}: ${a.tagline}`,
     summary: a.summary,
-    tags: [...a.about, ...a.facts.map((f) => f.label)],
+    tags: [...a.about, ...a.facts.map((f) => f.text)],
     type: "app" as const,
     href: `/apps#${a.slug}`,
   }));

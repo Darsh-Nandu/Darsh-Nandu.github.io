@@ -1,0 +1,310 @@
+/* A heading and its cards, on Projects, Research, Apps and Experiments: a picture on top, the words below. */
+
+/* ---------- Colours of the pictures ---------- */
+.pj {
+  --c-indigo: #5b45ff;
+  --c-blue: #1668d0;
+  --c-orange: #f06400;
+  --c-red: #e0371a;
+  --c-green: #14794a;
+  --c-ink: #11102b;
+  --c-off: rgb(17 16 43 / 0.13);
+}
+[data-theme="dark"] .pj {
+  --c-indigo: #c6bdff;
+  --c-blue: #9fd2ff;
+  --c-orange: #ffb55c;
+  --c-red: #ff9d80;
+  --c-green: #a2e8ae;
+  --c-ink: #f6f1e7;
+  --c-off: rgb(255 255 255 / 0.15);
+}
+[data-ground="coral"] { --g: var(--sheet-coral); }
+[data-ground="sky"] { --g: var(--sheet-sky); }
+[data-ground="lilac"] { --g: var(--sheet-lilac); }
+[data-ground="peach"] { --g: var(--sheet-peach); }
+[data-ground="pink"] { --g: var(--sheet-pink); }
+[data-ground="mint"] { --g: var(--sheet-mint); }
+[data-ground="gold"] { --g: var(--sheet-gold); }
+/* ---------- The cards ---------- */
+/* Three cards in a row for each group. The gaps are the ruled lines. */
+.pj-cards {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line);
+}
+.pj-card {
+  overflow: hidden;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  background: var(--color-paper);
+}
+@media (min-width: 768px) {
+  .pj-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Two in a row: the third lies on its side underneath */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .pj-card:last-of-type {
+    grid-row: auto;
+    grid-column: span 2;
+    grid-template-rows: auto;
+    grid-template-columns: subgrid;
+    column-gap: 1px;
+  }
+}
+@media (min-width: 1280px) {
+  .pj-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .pj-card[data-wide] {
+    grid-column: span 2;
+  }
+}
+/* A card in a row of its own */
+.pj-card[data-row] {
+  grid-row: auto;
+  grid-template-rows: auto;
+}
+@media (min-width: 768px) {
+  .pj-card[data-row] {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: 1px;
+  }
+}
+.pj-panel {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--g);
+  color: var(--card-ink);
+}
+.pj-g1 {
+  fill: color-mix(in srgb, white 26%, var(--g));
+}
+.pj-g2 {
+  fill: color-mix(in srgb, white 48%, var(--g));
+}
+[data-theme="dark"] .pj-g1 {
+  fill: color-mix(in srgb, white 5%, var(--g));
+}
+[data-theme="dark"] .pj-g2 {
+  fill: color-mix(in srgb, black 14%, var(--g));
+}
+.pj-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 1.5rem 1.25rem;
+}
+.pj-stage > * {
+  max-width: 30rem;
+  margin-inline: auto;
+}
+.pj-sq {
+  fill: var(--c, var(--c-off));
+  transition: fill 260ms ease;
+}
+[data-c="indigo"] { --c: var(--c-indigo); }
+[data-c="blue"] { --c: var(--c-blue); }
+[data-c="orange"] { --c: var(--c-orange); }
+[data-c="red"] { --c: var(--c-red); }
+[data-c="green"] { --c: var(--c-green); }
+[data-c="ink"] { --c: var(--c-ink); }
+[data-c="off"] { --c: var(--c-off); }
+.pj-say {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.pj-note {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  opacity: 0.8;
+}
+.pj-key {
+  min-width: 2rem;
+  height: 2rem;
+  padding-inline: 0.7rem;
+  border-radius: 4px;
+  background: var(--tile);
+  color: var(--card-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    color 140ms;
+}
+.pj-key:hover {
+  background: color-mix(in srgb, var(--card-ink) 14%, var(--tile));
+}
+.pj-key[aria-pressed="true"] {
+  background: var(--card-ink);
+  color: var(--g, var(--paper));
+}
+.pj-key:disabled {
+  background: none;
+  cursor: default;
+  opacity: 0.7;
+}
+/* Bigger targets for fingers */
+@media (pointer: coarse) {
+  .pj-key {
+    height: 2.5rem;
+  }
+}
+.pj-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pj svg text {
+  fill: currentColor;
+  font-size: 12px;
+}
+.pj svg .pj-num {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pj svg .pj-small {
+  font-size: 14px;
+  transition: y 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pj svg .pj-digit {
+  font-family: var(--font-pixel);
+  font-size: 19px;
+}
+
+/* What was done, step by step */
+.card-steps {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  counter-reset: step;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.card-steps > li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  counter-increment: step;
+}
+.card-steps > li::before {
+  content: counter(step);
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The window that is still being built ---------- */
+.blueprint {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin-inline: auto;
+}
+.blueprint-new {
+  animation: blueprint 8s linear infinite;
+}
+@keyframes blueprint {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  60%,
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-new {
+    animation: none;
+  }
+}
+
+/* ---------- Pictures of the papers ---------- */
+/* Every step of the message lies in the same place, so nothing below it moves. */
+.steer-line {
+  grid-area: 1 / 1;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.85;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition:
+    opacity 260ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s 260ms;
+}
+.steer-line[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms, 120ms, 0s;
+}
+.steer-graph {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.steer-graph > li {
+  padding: 0.5rem 0.6rem;
+  background: color-mix(in srgb, var(--tile) 55%, transparent);
+  transition: background-color 300ms ease;
+}
+.steer-graph > li > span {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+.steer-graph > li > b {
+  display: block;
+  margin-top: 0.15rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-0.7rem);
+  transition:
+    opacity 260ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.steer-graph[data-on] > li {
+  background: var(--tile);
+}
+.steer-graph[data-on] > li > b {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .steer-line,
+  .steer-graph > li,
+  .steer-graph > li > b {
+    transition: none;
+  }
+}

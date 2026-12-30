@@ -5,13 +5,16 @@ import { ExperimentCard } from "@/components/ExperimentCard";
 import { DropButton, MarbleMachine } from "@/components/marbles/MarbleMachine";
 import { Chevron } from "@/components/Sprite";
 import { RoomCard } from "@/components/peer/RoomCard";
+import { TeamCard } from "@/components/traitor/TeamCard";
 import { getExperiments } from "@/lib/content";
 import { MODELS, SIZES, whole } from "@/lib/peer-pressure";
+import { COUNTS, GAMES, TEAMS } from "@/lib/traitor";
 
 export const metadata: Metadata = { title: "Experiments", description: "Fun and curious experiments that I come up with or recreate, with the results to look through." };
 
 /** Right answers dropped with eight wrong answers beside the question, from the smallest model to the largest. */
-const dropped = (key: "peers-8" | "text-8") => SIZES.map((m) => `${whole(MODELS[m].main[key].all.rate)}%`).join(", ").replace(/, (?=[^,]*$)/, " and ");
+const dropped = (key: "peers-8" | "text-8") => three(SIZES.map((m) => MODELS[m].main[key].all.rate));
+const three = (rates: number[]) => rates.map((r) => `${whole(r)}%`).join(", ").replace(/, (?=[^,]*$)/, " and ");
 
 export default function ExperimentsPage() {
   const all = getExperiments();
@@ -25,7 +28,7 @@ export default function ExperimentsPage() {
             <h1 className="text-[clamp(2.8rem,6.4vw,5.5rem)] font-medium leading-none tracking-[-0.045em]">Experiments</h1>
             <p className="mt-6 text-pretty text-lg leading-relaxed md:text-xl">A place for fun and curious experiments, the ones I come up with and the ones I recreate.</p>
             <p className="mt-8 flex flex-wrap gap-3">
-              <Link href="/experiments/peer-pressure-test" className="home-btn !bg-ink !text-paper hover:!bg-orange hover:!text-on-accent">
+              <Link href={`/experiments/${all[0].slug}`} className="home-btn !bg-ink !text-paper hover:!bg-orange hover:!text-on-accent">
                 See the latest <Chevron />
               </Link>
               <DropButton />
@@ -34,7 +37,17 @@ export default function ExperimentsPage() {
         </div>
       </header>
 
-      <CardGroup title="Tried so far">{all.map((e) => (e.slug === "peer-pressure-test" ? <RoomCard key={e.slug} exp={e} peers={dropped("peers-8")} nobody={dropped("text-8")} /> : <ExperimentCard key={e.slug} exp={e} />))}</CardGroup>
+      <CardGroup title="Tried so far">
+        {all.map((e) =>
+          e.slug === "traitor-in-the-team" ? (
+            <TeamCard key={e.slug} exp={e} tiles={GAMES[0].tiles} games={COUNTS.games.toLocaleString("en-US")} clean={three(SIZES.map((m) => TEAMS[m].clean_someone_home.rate))} />
+          ) : e.slug === "peer-pressure-test" ? (
+            <RoomCard key={e.slug} exp={e} peers={dropped("peers-8")} nobody={dropped("text-8")} />
+          ) : (
+            <ExperimentCard key={e.slug} exp={e} />
+          ),
+        )}
+      </CardGroup>
     </>
   );
 }

@@ -5,7 +5,7 @@ import { Knots } from "@/components/home/TitleRow";
 
 /* What the experiment and research pages share: ruled bands, and numbered figures whose charts are piles of small squares.
    The colours of the squares come from data-kind and are set by .pp in globals.css. */
-export type Kind = "peer" | "anon" | "third" | "kept";
+export type Kind = "peer" | "anon" | "third" | "kept" | "traitor" | "twin" | "suspect" | "innocent" | "nobody";
 
 /** Squares piled up from the bottom left, as one path. `from` skips the squares that are already there. */
 export const pile = (n: number, wide: number, at: { x: number; y: number; step: number }, from = 0) =>

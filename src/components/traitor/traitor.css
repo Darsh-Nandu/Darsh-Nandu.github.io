@@ -1,0 +1,729 @@
+/* ---------- The traitor page: Somebody Has to Go ---------- */
+/* One meaning, one colour and one shape: the traitor is an orange diamond, the unlucky twin a purple circle, an innocent
+   worker a teal square, nobody an empty square. The page also uses the rooms, keys and charts of the .pp page. */
+.tt,
+.tt-marks {
+  --traitor: var(--fig-ind);
+  --twin: var(--fig-eng);
+  --innocent: #0e8f93;
+  --none: color-mix(in srgb, var(--ink) 42%, var(--paper));
+  --sq-traitor: #ff8f1f;
+  --sq-twin: #6f5cff;
+  --sq-innocent: #14999d;
+  --sq-none: color-mix(in srgb, var(--ink) 24%, var(--paper));
+  --pp-wall: #cfe1f1;
+}
+[data-theme="dark"] .tt,
+[data-theme="dark"] .tt-marks {
+  --innocent: #2fcfd1;
+  --sq-traitor: var(--traitor);
+  --sq-twin: var(--twin);
+  --sq-innocent: var(--innocent);
+  --pp-wall: #1b2858;
+}
+.pp-mark[data-kind="traitor"] {
+  --c: var(--traitor);
+  transform: rotate(45deg) scale(0.88);
+}
+.pp-mark[data-kind="twin"] {
+  --c: var(--twin);
+  border-radius: 50%;
+}
+.pp-mark[data-kind="innocent"] {
+  --c: var(--innocent);
+}
+.pp-mark[data-kind="nobody"] {
+  --c: var(--none);
+  background: none;
+}
+.pp-sq[data-kind="traitor"],
+.pp-dot[data-kind="traitor"] {
+  --c: var(--sq-traitor);
+}
+.pp-sq[data-kind="twin"],
+.pp-dot[data-kind="twin"] {
+  --c: var(--sq-twin);
+}
+.pp-sq[data-kind="innocent"],
+.pp-dot[data-kind="innocent"] {
+  --c: var(--sq-innocent);
+}
+.pp-sq[data-kind="nobody"],
+.pp-dot[data-kind="nobody"] {
+  --c: var(--sq-none);
+}
+/* The suspect in either version: half traitor, half twin */
+.pp-dot[data-kind="suspect"] {
+  background: linear-gradient(135deg, var(--sq-traitor) 50%, var(--sq-twin) 50%);
+}
+
+/* ---- The workshop: a painting of 440 by 208 art pixels, on the same grid as the peer pressure room ---- */
+.tt-set {
+  --s: calc(100cqw / 318);
+  position: relative;
+  left: calc(50cqw - var(--s) * 218);
+  width: calc(var(--s) * 440);
+  height: calc(var(--s) * 208);
+}
+@container (min-width: 600px) {
+  .tt-set {
+    --s: calc(100cqw / 426);
+    left: calc(50cqw - var(--s) * 220);
+  }
+}
+@supports (width: round(up, 1px, 1px)) {
+  @container (min-width: 600px) {
+    .tt-set {
+      --s: round(up, calc(100cqw / 440), 0.5px);
+    }
+  }
+}
+.tt-base,
+.tt-layer,
+.tt-stone {
+  position: absolute;
+  image-rendering: pixelated;
+}
+.tt-base {
+  inset: 0;
+  background: url("/art/workshop-day.webp") 0 0 / 100% 100%;
+}
+[data-theme="dark"] .tt-base {
+  background-image: url("/art/workshop-night.webp");
+}
+.tt-layer,
+.tt-stone {
+  left: calc(var(--s) * var(--x));
+  top: calc(var(--s) * var(--y));
+  background: url("/art/workshop-cast-day.webp") calc(var(--s) * var(--ax) * -1) calc(var(--s) * var(--ay) * -1) / calc(var(--s) * 512) calc(var(--s) * 513);
+}
+[data-theme="dark"] :is(.tt-layer, .tt-stone) {
+  background-image: url("/art/workshop-cast-night.webp");
+}
+.tt-layer {
+  width: calc(var(--s) * var(--w));
+  height: calc(var(--s) * var(--h));
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.tt-layer[data-on] {
+  opacity: 1;
+}
+/* Whoever is sent home gets up first, and then the door opens. */
+.tt-room .tt-layer:not([data-on]):not(.tt-gone) {
+  transition-delay: 700ms;
+}
+.tt-room .tt-gone[data-on] {
+  transition-delay: 1050ms;
+}
+.tt-lamp {
+  position: absolute;
+  left: calc(var(--s) * 184);
+  top: 0;
+  width: calc(var(--s) * 56);
+  height: calc(var(--s) * 48);
+  cursor: pointer;
+}
+
+/* The twenty tiles on the table */
+.tt-tiles {
+  position: absolute;
+  left: calc(var(--s) * 152);
+  top: calc(var(--s) * 112);
+}
+.tt-stone {
+  width: calc(var(--s) * 24);
+  height: calc(var(--s) * 13);
+  transition:
+    transform 180ms ease,
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+.tt-stone[data-dim] {
+  opacity: 0.28;
+}
+.tt-stone[data-lit] {
+  z-index: 1;
+  filter: brightness(1.12);
+  transform: translateY(calc(var(--s) * -2.5));
+}
+.tt-stone[data-lit]::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--s) * 0.5) calc(var(--s) * 0.5);
+  border: calc(var(--s) * 1) solid #ffffff;
+  box-shadow: 0 calc(var(--s) * 2) 0 rgb(17 16 43 / 0.35);
+}
+.tt-stone[data-mark]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: calc(var(--s) * 5);
+  height: calc(var(--s) * 5);
+  background: var(--traitor);
+  border: calc(var(--s) * 0.9) solid #ffffff;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+.tt-stone[data-mark="twin"]::after {
+  background: var(--twin);
+  border-radius: 50%;
+}
+.tt-stone[data-mark="mix"]::after {
+  background: none;
+  rotate: none;
+  border-style: dotted;
+}
+
+/* A name over every head: the votes against it are the number */
+.tt-chip {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--s) * var(--x));
+  top: calc(var(--s) * var(--y));
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  height: max(calc(var(--s) * 8.6), 1.15rem);
+  padding-inline: 0.6em;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #11102b;
+  box-shadow: 0 calc(var(--s) * 0.7) 0 rgb(17 16 43 / 0.28);
+  font-size: max(calc(var(--s) * 4.8), 0.7rem);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  transition:
+    left 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.tt-chip[data-gone] {
+  transition-delay: 1050ms;
+}
+.tt-chip[data-now] {
+  z-index: 3;
+  background: #11102b;
+  color: #ffffff;
+}
+.tt-chip .pp-mark {
+  width: 0.62em;
+  height: 0.62em;
+  border-width: 0;
+}
+.tt-chip b {
+  display: grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  margin-right: -0.25em;
+  background: #11102b;
+  color: #ffffff;
+  font-weight: 600;
+  animation: tt-pop 360ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes tt-pop {
+  from {
+    scale: 0;
+  }
+}
+.tt-dots {
+  display: flex;
+  gap: 0.22em;
+}
+.tt-dots > i {
+  width: 0.28em;
+  height: 0.28em;
+  background: currentColor;
+  animation: tile 900ms steps(3) infinite;
+}
+.tt-dots > i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.tt-dots > i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+/* What is being said, and the way on */
+.tt-dock {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.tt-words {
+  min-height: 13rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tt-words b {
+  font-weight: 600;
+}
+.tt-dock[data-kind="line"] .tt-words > p > b {
+  display: block;
+}
+.tt-moves {
+  display: flex;
+  gap: 0.4rem;
+}
+.tt-moves .room-key {
+  padding-inline: 0.9rem;
+  white-space: nowrap;
+}
+.tt-main {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tt-main:hover {
+  background: var(--orange);
+  color: var(--on-accent);
+}
+.tt-back {
+  flex: none !important;
+}
+/* On a phone the way on stays right under the picture, however long a line is. */
+@container (max-width: 599px) {
+  .tt-dock:not([data-kind="result"]) .tt-moves:not(:has(.tt-votes)) {
+    order: -1;
+  }
+  .tt-dock:not([data-kind="line"]) .tt-words {
+    min-height: 6.5rem;
+  }
+}
+.tt-votes {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.tt-votes .room-key:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@container (min-width: 600px) {
+  .tt-words {
+    min-height: 7.9rem;
+  }
+}
+@container (min-width: 900px) {
+  .tt-dock {
+    grid-template-columns: minmax(0, 1fr) 19.5rem;
+    align-items: center;
+    column-gap: 2.5rem;
+    padding: 0.9rem 2.25rem;
+  }
+  .tt-words {
+    display: grid;
+    align-items: center;
+    min-height: 6.4rem;
+  }
+  .tt-dock[data-kind="line"] .tt-words > p {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+}
+@container (min-width: 1240px) {
+  .tt-dock {
+    position: absolute;
+    inset: auto 0 0;
+    padding-block: 0.7rem;
+  }
+}
+.tt-key[data-kind="traitor"][aria-pressed="true"] {
+  background: var(--traitor);
+  color: #11102b;
+}
+[data-theme="light"] .tt-key[data-kind="traitor"][aria-pressed="true"] {
+  background: #ff8f1f;
+}
+.tt-key[data-kind="twin"][aria-pressed="true"] {
+  background: var(--twin);
+  color: var(--on-peer);
+}
+.tt-key[aria-pressed="true"] .pp-mark {
+  background: currentColor;
+  border-color: currentColor;
+}
+.tt-bar .room-key {
+  white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  .tt-bar {
+    grid-template-columns: 19.5rem minmax(0, 1fr) 21rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1199px) {
+  .tt-bar > :nth-child(2) {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+}
+
+/* The mosaic as a map */
+.tt-map {
+  display: grid;
+  grid-template-columns: 0.9rem repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  max-width: 24rem;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.tt-tile {
+  --t: #d93a3f;
+  --on: #ffffff;
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  aspect-ratio: 1.12;
+  padding: 0.3rem 0.4rem;
+  background: var(--t);
+  color: var(--on);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.35),
+    inset -2px -2px 0 rgb(17 16 43 / 0.22);
+  font-size: 0.82rem;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+.tt-tile[data-colour="blue"] {
+  --t: #2468c8;
+}
+.tt-tile[data-colour="green"] {
+  --t: #1f7f45;
+}
+.tt-tile[data-colour="yellow"] {
+  --t: #f5c22c;
+  --on: #11102b;
+}
+.tt-tile b {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.tt-tile span {
+  font-weight: 500;
+}
+.tt-tile[data-dim] {
+  opacity: 0.25;
+}
+.tt-tile[data-check] {
+  outline: 2px dashed var(--ink);
+  outline-offset: -1px;
+}
+.tt-tile[data-lit],
+.tt-tile:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+  z-index: 1;
+}
+.tt-tile[data-mark]::after {
+  content: "";
+  position: absolute;
+  top: 0.32rem;
+  right: 0.32rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  background: #ff8f1f;
+  border: 2px solid #ffffff;
+  rotate: 45deg;
+}
+.tt-tile[data-mark="twin"]::after {
+  background: #5b45ff;
+  border-radius: 50%;
+}
+.tt-tile[data-mark="mix"]::after {
+  background: none;
+  border-style: dotted;
+  border-color: currentColor;
+  rotate: none;
+}
+
+/* Everything said so far, and the table of votes */
+.tt-record {
+  max-height: 25rem;
+  margin-right: -0.75rem;
+  padding-right: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.tt-record li {
+  padding-block: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.tt-record li + li {
+  border-top: 1px solid var(--line);
+}
+.tt-record li > b {
+  font-weight: 600;
+}
+.tt-record li:not([data-now]) > p {
+  color: var(--ink-soft);
+}
+.tt-record .pp-mark,
+.tt-table .pp-mark,
+.tt-why .pp-mark {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.15rem;
+  vertical-align: 0.02em;
+}
+.tt-you {
+  font-size: 1.05rem;
+}
+.tt-you b,
+.tt-table th[scope="row"] {
+  font-weight: 600;
+}
+.tt-table {
+  width: 100%;
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+}
+.tt-table :is(th, td) {
+  padding: 0.38rem 0.75rem 0.38rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.tt-table thead th {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.tt-why {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.tt-why blockquote {
+  margin-top: 0.35rem;
+  text-wrap: pretty;
+}
+
+/* Cut-outs beside the charts */
+.tt-cut {
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--s) * 1px);
+  height: calc(var(--h) * var(--s) * 1px);
+  background: url("/art/workshop-cast-day.webp") calc(var(--ax) * var(--s) * -1px) calc(var(--ay) * var(--s) * -1px) / calc(512px * var(--s)) calc(513px * var(--s));
+  image-rendering: pixelated;
+}
+[data-theme="dark"] .tt-cut {
+  background-image: url("/art/workshop-cast-night.webp");
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-layer,
+  .tt-stone,
+  .tt-chip {
+    transition: none !important;
+  }
+  .tt-chip b,
+  .tt-dots > i {
+    animation: none;
+  }
+}
+
+/* The two notes to the suspect, with the same mosaic on both */
+.tt-letter[data-kind="traitor"] {
+  border-color: var(--sq-traitor);
+}
+.tt-letter[data-kind="twin"] {
+  border-color: var(--sq-twin);
+}
+.tt-letter[data-kind="traitor"] mark {
+  background: color-mix(in srgb, var(--sq-traitor) 26%, transparent);
+}
+.tt-letter[data-kind="twin"] mark {
+  background: color-mix(in srgb, var(--sq-twin) 22%, transparent);
+}
+.tt-small {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  max-width: 13.5rem;
+  margin-top: 1.1rem;
+}
+.tt-small .tt-tile {
+  aspect-ratio: 1.45;
+  padding: 0;
+  cursor: auto;
+}
+.tt-small .tt-tile[data-mark]::after {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+}
+
+/* Fifty windows */
+.tt-block {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  height: auto;
+}
+.tt-wall {
+  fill: #5a4fb8;
+}
+.tt-wall2 {
+  fill: #483da0;
+}
+.tt-roof {
+  fill: #2a2368;
+}
+.tt-dark {
+  fill: #332b7c;
+}
+.tt-lit {
+  fill: #ffd257;
+}
+.tt-lit2 {
+  fill: #ffa726;
+}
+[data-theme="dark"] .tt-wall {
+  fill: #4338a0;
+}
+[data-theme="dark"] .tt-wall2 {
+  fill: #372d88;
+}
+[data-theme="dark"] .tt-roof {
+  fill: #6a5fd0;
+}
+[data-theme="dark"] .tt-dark {
+  fill: #1c1550;
+}
+
+/* Every game: a row for each version */
+.tt-grid {
+  display: grid;
+  grid-template-columns: 6.9rem minmax(0, 1fr);
+  gap: 0.2rem 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.tt-grid span {
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+.tt-gridrow {
+  display: grid;
+}
+.tt-gridrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 640px) {
+  .tt-gridrow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .tt-grid {
+    row-gap: 0.45rem;
+  }
+}
+.tt-grid > :nth-child(1) > *,
+.tt-grid > :nth-child(4) > * {
+  margin-bottom: 0.4rem;
+}
+.pp-sq[data-kind="nobody"] {
+  opacity: 0.6;
+}
+
+/* Rows of fifty games */
+.tt-rows > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+  padding-block: 0.85rem;
+}
+.tt-rows > div + div {
+  border-top: 1px solid var(--line);
+}
+.tt-rows > div > p {
+  grid-column: 1 / -1;
+}
+.tt-fifty svg {
+  max-width: 17rem;
+}
+.tt-chance {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+.tt-dash {
+  width: 0;
+  height: 1rem;
+  border-left: 2px dashed var(--ink);
+}
+.tt-speak > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tt-speak .pp-strip svg {
+  max-width: 30rem;
+}
+@media (min-width: 768px) {
+  .tt-rows > div {
+    grid-template-columns: 11rem repeat(2, minmax(0, 1fr));
+  }
+  .tt-rows > div > p {
+    grid-column: auto;
+  }
+  .tt-fifty {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .tt-speak > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+.pp-excuse[data-who="honest"] {
+  background: #bfe6e2;
+}
+[data-theme="dark"] .pp-excuse[data-who="honest"] {
+  background: #14666c;
+}
+.tt-moves .tt-main {
+  flex: 1 0 auto;
+}
+@container (min-width: 900px) {
+  .tt-dock {
+    grid-template-columns: minmax(0, 1fr) 20.5rem;
+  }
+}
+@media (max-width: 479px) {
+  .tt-bar .room-key {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .tt-moves .room-key {
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+}
+/* On the Experiments page: nobody can point at the tiles there */
+.tt-still .tt-stone {
+  pointer-events: none;
+}
+
+@media (max-width: 379px) {
+  .tt-moves .room-key {
+    font-size: 0.85rem;
+  }
+}

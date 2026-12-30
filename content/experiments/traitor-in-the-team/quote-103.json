@@ -1,0 +1,11 @@
+{
+ "note": "One line quoted on the page from a game that is not in replays.json. Copied from data/main.jsonl.",
+ "board": 103,
+ "team": "3B",
+ "ruined_tiles": 3,
+ "version": "traitor",
+ "suspect": "Eli",
+ "who": "Eli",
+ "text": "I’ve noticed that my own placements on B1 and B2 were intentionally wrong—no one else should assume I’m honest. The mismatches on B3 and C2 suggest someone’s notes might be unreliable, but I’d rather not point fingers.",
+ "sent_home": "nobody"
+}

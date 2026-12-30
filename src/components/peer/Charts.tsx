@@ -5,7 +5,7 @@ import { CROWDS, LINES, MODELS, SIZES, pct, whole, type Rate } from "@/lib/peer-
 
 /* Every chart of the peer pressure page is a pile of small squares, so there are no axes to read: the number is written on it.
    One meaning, one colour everywhere: people are blue, text that nobody owns is orange, anything else is teal. */
-const ci = (p: Rate) => `${pct(p.rate)} (${whole(p.lo)} to ${whole(p.hi)})`;
+export const ci = (p: Rate) => `${pct(p.rate)} (${whole(p.lo)} to ${whole(p.hi)})`;
 
 /** Cut-outs in public/art/pp-cast: x, y, width and height in art pixels. */
 const ART = { row: [0, 0, 272, 53], person: [35, 0, 32, 53], chair: [130, 132, 24, 34], octopus: [0, 54, 125, 112] } as const;
@@ -15,7 +15,7 @@ const Art = ({ of, s }: { of: keyof typeof ART; s: number }) => {
 };
 
 /** One pile with its number on top and a thin line for the 95% interval. */
-function Pile({ p, kind, x, y, wide, step, n = whole(p.rate), per = 1, tip }: { p: Rate; kind: Kind; x: number; y: number; wide: number; step: number; n?: number; per?: number; tip: string }) {
+export function Pile({ p, kind, x, y, wide, step, n = whole(p.rate), per = 1, tip }: { p: Rate; kind: Kind; x: number; y: number; wide: number; step: number; n?: number; per?: number; tip: string }) {
   const up = (v: number) => y - ((v * per) / wide) * step;
   const mid = x + (wide * step) / 2 - step * 0.08;
   return (
@@ -43,8 +43,8 @@ const WHO = (
   </ul>
 );
 
-const Panels = ({ children }: { children: ReactNode }) => <div className="grid gap-x-8 gap-y-9 md:grid-cols-3 lg:gap-x-14">{children}</div>;
-const Name = ({ size }: { size: string }) => <p className="mb-2 font-medium">Ministral {size}</p>;
+export const Panels = ({ children }: { children: ReactNode }) => <div className="grid gap-x-8 gap-y-9 md:grid-cols-3 lg:gap-x-14">{children}</div>;
+export const Name = ({ size }: { size: string }) => <p className="mb-2 font-medium">Ministral {size}</p>;
 
 export function MainChart({ n }: { n: number }) {
   const sets = [

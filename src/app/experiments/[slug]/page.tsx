@@ -7,12 +7,13 @@ import { Markdown } from "@/components/Markdown";
 import { StatusTag, fmtMonth } from "@/components/ExperimentCard";
 import { Arrow } from "@/components/PixelArt";
 import { PeerPressurePage } from "@/components/peer/PeerPressurePage";
+import { TraitorPage } from "@/components/traitor/TraitorPage";
 import { getExperiment, getExperiments } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
 /** Experiments with a page built just for them. The rest show their Markdown below. */
-const OWN_PAGE: Record<string, ComponentType<{ repo?: string }>> = { "peer-pressure-test": PeerPressurePage };
+const OWN_PAGE: Record<string, ComponentType<{ repo?: string }>> = { "peer-pressure-test": PeerPressurePage, "traitor-in-the-team": TraitorPage };
 
 export const dynamicParams = false;
 

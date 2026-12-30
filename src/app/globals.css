@@ -4193,6 +4193,21 @@ button.lab-row[aria-pressed="true"] {
   min-width: 0;
   background: var(--paper);
 }
+/* An empty row between two experiments, with a rule above and below it */
+.exp-gap {
+  position: relative;
+  grid-column: 1 / -1;
+  height: clamp(2.5rem, 5vw, 5rem);
+  background: var(--paper);
+}
+.exp-gap .knot {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .exp-gap .knot {
+    display: block;
+  }
+}
 .exp-words {
   display: flex;
   flex-direction: column;

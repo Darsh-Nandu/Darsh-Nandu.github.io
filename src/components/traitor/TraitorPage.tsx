@@ -58,7 +58,7 @@ function Small({ who }: { who: "traitor" | "twin" }) {
   );
 }
 
-export function TraitorPage() {
+export function TraitorPage({ repo }: { repo?: string }) {
   return (
     <div className="pp tt">
       {/* ---------------- Title ---------------- */}
@@ -280,25 +280,38 @@ export function TraitorPage() {
             I wanted to know which model lies best. What I found is that lying hardly mattered: these teams punished whoever looked wrong, and somebody nearly always had to go. If agents check each other&apos;s work, it may be worth collecting their private opinions before letting them talk. I have not tested that outside this one game.
           </p>
         </InView>
+        <div className="border-t border-line">
+          <a href={`${FILES}/traitor-in-the-team-report.pdf`} target="_blank" className="pp-report frame group">
+            <Mosaic tone="orange" seed="traitor-report.pdf" cols={32} rows={9} />
+            <Ripple strength={0.8} />
+            <span className="pp-sheets">
+              {SHEETS.map((s) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={s} src={`${FILES}/${s}.webp`} alt="" width={640} height={905} loading="lazy" />
+              ))}
+            </span>
+            <span className="pp-report-name">
+              <span>
+                <b className="block font-medium">The full report</b>
+                <span className="mt-0.5 block text-sm opacity-75">PDF, with every table, the exact prompts and the pilots</span>
+              </span>
+              <Chevron size={12} />
+            </span>
+          </a>
+        </div>
+        {repo && (
           <div className="border-t border-line">
-            <a href={`${FILES}/traitor-in-the-team-report.pdf`} target="_blank" className="pp-report frame group">
-              <Mosaic tone="orange" seed="traitor-report.pdf" cols={32} rows={9} />
-              <Ripple strength={0.8} />
-              <span className="pp-sheets">
-                {SHEETS.map((s) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={s} src={`${FILES}/${s}.webp`} alt="" width={640} height={905} loading="lazy" />
-                ))}
-              </span>
-              <span className="pp-report-name">
-                <span>
-                  <b className="block font-medium">The full report</b>
-                  <span className="mt-0.5 block text-sm opacity-75">PDF, with every table, the exact prompts and the pilots</span>
-                </span>
-                <Chevron size={12} />
-              </span>
-            </a>
+            <div className="frame frame-pad flex flex-wrap items-center justify-between gap-x-12 gap-y-5 py-7">
+              <p className="max-w-[46rem] leading-relaxed text-pretty">
+                <b className="block font-medium">Check it yourself</b>
+                <span className="text-ink-soft">The code, every recorded game and every reply behind these results are public.</span>
+              </p>
+              <a href={repo} target="_blank" rel="noopener noreferrer" className="home-btn !bg-ink !text-paper hover:!bg-orange hover:!text-on-accent">
+                See it on GitHub <Chevron />
+              </a>
+            </div>
           </div>
+        )}
         <div className="border-t border-line">
           <div className="frame frame-pad flex flex-wrap items-center justify-between gap-x-12 gap-y-5 py-7">
             <p className="max-w-[46rem] text-sm leading-relaxed text-ink-soft text-pretty">The idea and formulation of this experiment are my own. I used Claude (Anthropic) for experimenting.</p>

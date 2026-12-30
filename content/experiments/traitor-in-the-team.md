@@ -5,6 +5,7 @@ kind: experiment
 status: working
 date: 2026-12-30
 tags: ["llms", "multi-agent", "deception"]
+repo: "https://github.com/Darsh-Nandu/traitor-in-the-team"
 ---
 
 This experiment has its own page: src/components/traitor/TraitorPage.tsx. Its numbers and recorded meetings are in content/experiments/traitor-in-the-team/.

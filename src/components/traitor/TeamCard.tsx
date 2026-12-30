@@ -2,6 +2,7 @@
 
 import "@/components/traitor/traitor.css";
 import Link from "next/link";
+import { CardLink } from "@/components/CardGroup";
 import { useState } from "react";
 import { DeskLamp } from "@/components/DeskLamp";
 import { Chevron } from "@/components/Sprite";
@@ -87,6 +88,13 @@ export function TeamCard({ exp, tiles, games, clean }: { exp: Experiment; tiles:
             <Link href={href} className="home-btn !bg-ink !py-3 !text-paper hover:!bg-orange hover:!text-on-accent" aria-label={`Open the experiment: ${exp.title}`}>
               Open the experiment <Chevron />
             </Link>
+            {exp.repo && (
+              <span className="text-[0.9375rem]">
+                <CardLink href={exp.repo} label={`${exp.title} on GitHub`} plain>
+                  Code
+                </CardLink>
+              </span>
+            )}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { CardGroup } from "@/components/CardGroup";
 import { ExperimentCard } from "@/components/ExperimentCard";
 import { DropButton, MarbleMachine } from "@/components/marbles/MarbleMachine";
@@ -38,15 +39,25 @@ export default function ExperimentsPage() {
       </header>
 
       <CardGroup title="Tried so far">
-        {all.map((e) =>
-          e.slug === "traitor-in-the-team" ? (
-            <TeamCard key={e.slug} exp={e} tiles={GAMES[0].tiles} games={COUNTS.games.toLocaleString("en-US")} clean={three(SIZES.map((m) => TEAMS[m].clean_someone_home.rate))} />
-          ) : e.slug === "peer-pressure-test" ? (
-            <RoomCard key={e.slug} exp={e} peers={dropped("peers-8")} nobody={dropped("text-8")} />
-          ) : (
-            <ExperimentCard key={e.slug} exp={e} />
-          ),
-        )}
+        {all.map((e, i) => (
+          <Fragment key={e.slug}>
+            {i > 0 && (
+              <div aria-hidden className="exp-gap">
+                <span className="knot -left-[3px] -top-[3px]" />
+                <span className="knot -right-[3px] -top-[3px]" />
+                <span className="knot -bottom-[3px] -left-[3px]" />
+                <span className="knot -bottom-[3px] -right-[3px]" />
+              </div>
+            )}
+            {e.slug === "traitor-in-the-team" ? (
+              <TeamCard exp={e} tiles={GAMES[0].tiles} games={COUNTS.games.toLocaleString("en-US")} clean={three(SIZES.map((m) => TEAMS[m].clean_someone_home.rate))} />
+            ) : e.slug === "peer-pressure-test" ? (
+              <RoomCard exp={e} peers={dropped("peers-8")} nobody={dropped("text-8")} />
+            ) : (
+              <ExperimentCard exp={e} />
+            )}
+          </Fragment>
+        ))}
       </CardGroup>
     </>
   );
